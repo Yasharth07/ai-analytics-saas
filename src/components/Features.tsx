@@ -1,150 +1,165 @@
-import React from 'react';
-import { Cpu, ShieldCheck, Zap, LineChart, Layers, BellRing, Sparkles, ArrowUpRight } from 'lucide-react';
+import React, { useState } from 'react';
+import { Brain, Cpu, LineChart, ShieldAlert, Sparkles, Zap, CheckCircle2 } from 'lucide-react';
 
 export default function Features() {
+  const [activeTab, setActiveTab] = useState(0);
+
+  const tabs = [
+    {
+      title: 'Predictive Churn AI',
+      icon: Brain,
+      badge: 'ML Powered',
+      headline: 'Stop churn before it happens with 94.8% accuracy',
+      description: 'Our proprietary recurrent neural networks analyze user behavior patterns, support ticket sentiment, and app engagement frequency to flag at-risk accounts 30 days in advance.',
+      metrics: ['94.8% Prediction Accuracy', '3.4x Higher Retention', 'Automated Playbooks'],
+      imageColor: 'from-indigo-600/30 to-violet-600/30'
+    },
+    {
+      title: 'Autonomous SQL Gen',
+      icon: Cpu,
+      badge: 'Natural Language',
+      headline: 'Ask complex data questions in plain English',
+      description: 'No more waiting on data engineering backlogs. Type questions like &quot;Show me cohort retention by acquisition channel for Q3&quot; and receive instant, publication-ready charts.',
+      metrics: ['Sub-second Response', 'Zero SQL Required', 'Export to PDF/CSV'],
+      imageColor: 'from-purple-600/30 to-pink-600/30'
+    },
+    {
+      title: 'Real-time Anomaly Ops',
+      icon: ShieldAlert,
+      badge: 'Instant Alerts',
+      headline: 'Instant detection of metric spikes & anomalies',
+      description: 'Never get caught off guard by sudden traffic drops or billing discrepancies. Nexus AI monitors billions of data points in real time and alerts your team via Slack or PagerDuty.',
+      metrics: ['< 30s Alert Latency', 'Smart Noise Filtering', 'Slack & Teams Sync'],
+      imageColor: 'from-blue-600/30 to-cyan-600/30'
+    },
+    {
+      title: 'Unified Data Sync',
+      icon: LineChart,
+      badge: '100+ Integrations',
+      headline: 'Connect your entire tech stack in 1-click',
+      description: 'Seamlessly ingest data from Snowflake, BigQuery, PostgreSQL, Stripe, HubSpot, and Mixpanel without writing custom ETL pipelines or maintaining fragile scripts.',
+      metrics: ['100+ Native Connectors', 'End-to-End Encryption', 'Automatic Schema Mapping'],
+      imageColor: 'from-emerald-600/30 to-teal-600/30'
+    }
+  ];
+
   return (
-    <section id="features" className="py-24 bg-[#020617] relative">
+    <section id="features" className="py-24 bg-slate-950 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="text-center max-w-3xl mx-auto mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-semibold mb-4">
+        {/* Section Header */}
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 text-xs font-semibold mb-4">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Next-Generation Intelligence</span>
+            <span>Advanced Capabilities</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-6">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-4">
             Engineered for Modern Data Teams
           </h2>
-          <p className="text-slate-300 text-base sm:text-lg">
-            Everything you need to move from reactive analytics to proactive business growth.
+          <p className="text-slate-400 text-base sm:text-lg">
+            Everything you need to transform reactive reporting into proactive, AI-driven business intelligence.
           </p>
         </div>
 
-        {/* Bento Grid Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          
-          {/* Card 1: Predictive Modeling */}
-          <div className="bg-slate-900 p-8 rounded-3xl border border-slate-800 hover:border-indigo-500/50 transition duration-300 shadow-xl flex flex-col justify-between group">
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-6 group-hover:scale-110 transition">
-                <Cpu className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-bold text-white mb-3 flex items-center justify-between">
-                <span>Predictive AI Modeling</span>
-                <ArrowUpRight className="w-5 h-5 text-slate-500 group-hover:text-indigo-400 transition" />
-              </h3>
-              <p className="text-slate-300 text-sm leading-relaxed">
-                Anticipate customer churn, seasonal revenue dips, and expansion opportunities weeks before they manifest in your P&L.
-              </p>
-            </div>
-            <div className="mt-8 pt-6 border-t border-slate-800">
-              <div className="flex items-center justify-between text-xs font-mono text-slate-400">
-                <span>Model Accuracy</span>
-                <span className="text-indigo-400 font-bold">99.4%</span>
-              </div>
-              <div className="mt-2 h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
-                <div className="bg-indigo-500 h-full w-[94%]"></div>
-              </div>
-            </div>
-          </div>
+        {/* Interactive Tabs Nav */}
+        <div className="flex flex-wrap items-center justify-center gap-3 mb-12">
+          {tabs.map((tab, idx) => {
+            const Icon = tab.icon;
+            return (
+              <button
+                key={idx}
+                onClick={() => setActiveTab(idx)}
+                className={`flex items-center gap-2.5 px-5 py-3 rounded-xl font-medium text-sm transition-all duration-200 ${
+                  activeTab === idx
+                    ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 scale-105'
+                    : 'bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-800 border border-slate-800'
+                }`}
+              >
+                <Icon className="w-4 h-4" />
+                <span>{tab.title}</span>
+              </button>
+            );
+          })}
+        </div>
 
-          {/* Card 2: Real-time Alerts */}
-          <div className="bg-slate-900 p-8 rounded-3xl border border-slate-800 hover:border-indigo-500/50 transition duration-300 shadow-xl flex flex-col justify-between group">
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 mb-6 group-hover:scale-110 transition">
-                <BellRing className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-bold text-white mb-3 flex items-center justify-between">
-                <span>Instant Slack & Webhook Alerts</span>
-                <ArrowUpRight className="w-5 h-5 text-slate-500 group-hover:text-sky-400 transition" />
-              </h3>
-              <p className="text-slate-300 text-sm leading-relaxed">
-                Get notified the second an enterprise account exhibits high churn risk or when daily MRR hits a new milestone.
-              </p>
-            </div>
-            <div className="mt-8 pt-6 border-t border-slate-800">
-              <div className="flex items-center gap-3">
-                <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
-                <span className="text-xs text-slate-300 font-mono">Real-time webhook active</span>
-              </div>
-            </div>
-          </div>
+        {/* Active Tab Content Card */}
+        <div className="bg-slate-900 border border-slate-800 rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+          <div className={`absolute top-0 right-0 w-96 h-96 bg-gradient-to-br ${tabs[activeTab].imageColor} blur-[100px] rounded-full pointer-events-none`} />
 
-          {/* Card 3: Autonomous BI Agent */}
-          <div className="bg-slate-900 p-8 rounded-3xl border border-slate-800 hover:border-indigo-500/50 transition duration-300 shadow-xl flex flex-col justify-between group">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-6 group-hover:scale-110 transition">
-                <Zap className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-bold text-white mb-3 flex items-center justify-between">
-                <span>Autonomous SQL & Reports</span>
-                <ArrowUpRight className="w-5 h-5 text-slate-500 group-hover:text-emerald-400 transition" />
+              <span className="inline-block px-3 py-1 rounded-md bg-indigo-500/10 text-indigo-400 text-xs font-semibold mb-4">
+                {tabs[activeTab].badge}
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-bold text-white mb-4">
+                {tabs[activeTab].headline}
               </h3>
-              <p className="text-slate-300 text-sm leading-relaxed">
-                No data engineer needed. Ask questions in natural English and get executive-ready charts and tables instantly.
+              <p className="text-slate-300 text-base leading-relaxed mb-8">
+                {tabs[activeTab].description}
               </p>
-            </div>
-            <div className="mt-8 pt-6 border-t border-slate-800">
-              <div className="flex items-center justify-between text-xs font-mono text-slate-400">
-                <span>Query Generation</span>
-                <span className="text-emerald-400 font-bold">&lt; 1.2s</span>
-              </div>
-            </div>
-          </div>
 
-          {/* Card 4: Enterprise Security (Span 2) */}
-          <div className="md:col-span-2 bg-slate-900 p-8 rounded-3xl border border-slate-800 hover:border-indigo-500/50 transition duration-300 shadow-xl flex flex-col justify-between">
-            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-              <div>
-                <div className="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 mb-6">
-                  <ShieldCheck className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-white mb-3">
-                  Bank-Grade Security & Privacy
-                </h3>
-                <p className="text-slate-300 text-sm leading-relaxed max-w-xl">
-                  Your data is encrypted in transit and at rest with AES-256. We are fully SOC-2 Type II certified, GDPR compliant, and never use your private business metrics to train public foundational models.
-                </p>
+              <div className="space-y-3 mb-8">
+                {tabs[activeTab].metrics.map((metric, i) => (
+                  <div key={i} className="flex items-center gap-3 text-slate-200 text-sm font-medium">
+                    <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0" />
+                    <span>{metric}</span>
+                  </div>
+                ))}
               </div>
-              <div className="flex flex-col gap-2.5 bg-slate-950 p-4 rounded-2xl border border-slate-800 w-full md:w-auto">
-                <div className="flex items-center gap-2 text-xs text-slate-300">
-                  <div className="w-2 h-2 rounded-full bg-emerald-400" />
-                  <span>SOC-2 Type II Certified</span>
+
+              <a
+                href="#pricing"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold border border-slate-700 transition"
+              >
+                <Zap className="w-4 h-4 text-indigo-400" />
+                <span>Explore {tabs[activeTab].title}</span>
+              </a>
+            </div>
+
+            {/* Feature Visual Mockup */}
+            <div className="bg-slate-950 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-inner">
+              <div className="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-slate-700" />
+                  <div className="w-3 h-3 rounded-full bg-slate-700" />
+                  <div className="w-3 h-3 rounded-full bg-slate-700" />
                 </div>
-                <div className="flex items-center gap-2 text-xs text-slate-300">
-                  <div className="w-2 h-2 rounded-full bg-emerald-400" />
-                  <span>GDPR & HIPAA Ready</span>
+                <span className="text-xs text-indigo-400 font-mono">Active AI Module: {tabs[activeTab].title}</span>
+              </div>
+
+              {/* Simulated interactive card screen */}
+              <div className="space-y-4">
+                <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                  <div className="text-xs text-slate-400 mb-1">Query Prompt Executed</div>
+                  <div className="text-sm font-mono text-indigo-300">
+                    &quot;Analyze user engagement trends for enterprise tier last 90 days&quot;
+                  </div>
                 </div>
-                <div className="flex items-center gap-2 text-xs text-slate-300">
-                  <div className="w-2 h-2 rounded-full bg-emerald-400" />
-                  <span>Zero Data Retention AI Policy</span>
+                <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-xs text-slate-400">Confidence Score</span>
+                    <span className="text-xs font-bold text-emerald-400">99.8%</span>
+                  </div>
+                  <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                    <div className="bg-emerald-500 h-full w-[99.8%] rounded-full animate-pulse" />
+                  </div>
+                </div>
+                <div className="p-4 rounded-xl bg-gradient-to-r from-indigo-950/50 to-purple-950/50 border border-indigo-500/30 flex items-center justify-between">
+                  <div className="text-xs text-slate-300">
+                    <span className="font-bold text-indigo-400">AI Recommendation:</span> 14 accounts flagged for upgrade upsell.
+                  </div>
+                  <span className="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded font-semibold">Review</span>
                 </div>
               </div>
-            </div>
-          </div>
 
-          {/* Card 5: Multi-Source Sync */}
-          <div className="bg-slate-900 p-8 rounded-3xl border border-slate-800 hover:border-indigo-500/50 transition duration-300 shadow-xl flex flex-col justify-between group">
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-6 group-hover:scale-110 transition">
-                <Layers className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-bold text-white mb-3 flex items-center justify-between">
-                <span>Unified Data Sync</span>
-                <ArrowUpRight className="w-5 h-5 text-slate-500 group-hover:text-amber-400 transition" />
-              </h3>
-              <p className="text-slate-300 text-sm leading-relaxed">
-                Connect Snowflake, Postgres, Stripe, HubSpot, and Google Analytics in one unified semantic layer.
-              </p>
             </div>
-            <div className="mt-8 pt-6 border-t border-slate-800">
-              <span className="text-xs font-mono text-slate-400">100+ One-Click Connectors</span>
-            </div>
-          </div>
 
+          </div>
         </div>
 
       </div>
     </div>
+</div>
 </div>
 </div>
 </div>
