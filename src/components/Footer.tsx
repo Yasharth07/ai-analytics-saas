@@ -1,116 +1,94 @@
-import React, { useState } from 'react';
-import { Cpu, Send, Check } from 'lucide-react';
+import React from 'react';
+import { BarChart3, Twitter, Github, Linkedin, Send } from 'lucide-react';
 
-export const Footer: React.FC = () => {
-  const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (email) {
-      setSubscribed(true);
-      setEmail('');
-    }
-  };
-
+export default function Footer() {
   return (
-    <footer className="bg-slate-950 border-t border-slate-900 pt-16 pb-12">
+    <footer className="bg-[#0B0F19] border-t border-slate-800 pt-16 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
+        
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-10 mb-16">
           
-          {/* Col 1: Brand */}
-          <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center shadow-md">
-                <Cpu className="w-5 h-5 text-white" />
+          {/* Brand Column */}
+          <div className="md:col-span-2">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-pink-500 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+                <BarChart3 className="w-5 h-5 text-white" />
               </div>
-              <span className="text-xl font-bold tracking-tight text-white">
-                CognitiveAI
-              </span>
+              <span className="text-xl font-bold tracking-tight text-white">NexusAI</span>
             </div>
-            <p className="text-slate-400 text-sm leading-relaxed max-w-sm">
-              Autonomous business intelligence platform empowering modern data teams with natural language SQL and real-time predictive forecasting.
+            <p className="text-slate-400 text-sm mb-6 max-w-sm leading-relaxed">
+              The next-generation AI analytics and business intelligence platform transforming raw data into instant revenue.
             </p>
-            
-            {/* Newsletter */}
-            <div className="pt-2">
-              <div className="text-xs font-semibold text-slate-300 mb-2">Subscribe to AI Data Weekly</div>
-              {subscribed ? (
-                <div className="flex items-center gap-2 text-xs text-emerald-400 font-medium bg-emerald-500/10 p-3 rounded-xl border border-emerald-500/20">
-                  <Check className="w-4 h-4" /> Thanks for subscribing!
-                </div>
-              ) : (
-                <form onSubmit={handleSubscribe} className="flex items-center gap-2">
-                  <input 
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Enter your work email"
-                    required
-                    className="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 flex-1"
-                  />
-                  <button 
-                    type="submit"
-                    className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition"
-                  >
-                    <Send className="w-3.5 h-3.5" />
-                  </button>
-                </form>
-              )}
+            <div className="flex items-center gap-3 text-slate-400">
+              <a href="#" className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:text-white hover:border-slate-700 transition">
+                <Twitter className="w-4 h-4" />
+              </a>
+              <a href="#" className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:text-white hover:border-slate-700 transition">
+                <Github className="w-4 h-4" />
+              </a>
+              <a href="#" className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:text-white hover:border-slate-700 transition">
+                <Linkedin className="w-4 h-4" />
+              </a>
             </div>
           </div>
 
-          {/* Col 2: Product */}
+          {/* Links Column 1 */}
           <div>
-            <div className="text-xs font-semibold text-white uppercase tracking-wider mb-4">Product</div>
+            <h4 className="text-white font-bold text-sm mb-4">Product</h4>
             <ul className="space-y-3 text-sm text-slate-400">
-              <li><a href="#demo" className="hover:text-white transition">Autonomous SQL</a></li>
-              <li><a href="#features" className="hover:text-white transition">Anomaly Detection</a></li>
-              <li><a href="#features" className="hover:text-white transition">Predictive Forecasts</a></li>
-              <li><a href="#pricing" className="hover:text-white transition">Pricing Plans</a></li>
+              <li><a href="#features" className="hover:text-white transition">Features</a></li>
               <li><a href="#demo" className="hover:text-white transition">Live Sandbox</a></li>
+              <li><a href="#pricing" className="hover:text-white transition">Pricing</a></li>
+              <li><a href="#" className="hover:text-white transition">Integrations</a></li>
+              <li><a href="#" className="hover:text-white transition">Changelog</a></li>
             </ul>
           </div>
 
-          {/* Col 3: Integrations */}
+          {/* Links Column 2 */}
           <div>
-            <div className="text-xs font-semibold text-white uppercase tracking-wider mb-4">Integrations</div>
+            <h4 className="text-white font-bold text-sm mb-4">Resources</h4>
             <ul className="space-y-3 text-sm text-slate-400">
-              <li><a href="#" className="hover:text-white transition">Snowflake</a></li>
-              <li><a href="#" className="hover:text-white transition">Google BigQuery</a></li>
-              <li><a href="#" className="hover:text-white transition">Amazon Redshift</a></li>
-              <li><a href="#" className="hover:text-white transition">PostgreSQL</a></li>
-              <li><a href="#" className="hover:text-white transition">Databricks</a></li>
+              <li><a href="#" className="hover:text-white transition">Documentation</a></li>
+              <li><a href="#" className="hover:text-white transition">API Reference</a></li>
+              <li><a href="#" className="hover:text-white transition">SQL Dialects</a></li>
+              <li><a href="#" className="hover:text-white transition">Case Studies</a></li>
+              <li><a href="#faq" className="hover:text-white transition">FAQ</a></li>
             </ul>
           </div>
 
-          {/* Col 4: Company */}
+          {/* Newsletter Column */}
           <div>
-            <div className="text-xs font-semibold text-white uppercase tracking-wider mb-4">Company</div>
-            <ul className="space-y-3 text-sm text-slate-400">
-              <li><a href="#" className="hover:text-white transition">About Us</a></li>
-              <li><a href="#" className="hover:text-white transition">Careers <span className="text-[10px] bg-indigo-500/20 text-indigo-400 px-1.5 py-0.5 rounded ml-1">We're hiring</span></a></li>
-              <li><a href="#" className="hover:text-white transition">Privacy Policy</a></li>
-              <li><a href="#" className="hover:text-white transition">Terms of Service</a></li>
-              <li><a href="#" className="hover:text-white transition">Security & SOC2</a></li>
-            </ul>
+            <h4 className="text-white font-bold text-sm mb-4">Stay Updated</h4>
+            <p className="text-xs text-slate-400 mb-4 leading-relaxed">
+              Get weekly AI analytics tips, SQL prompt guides, and feature updates.
+            </p>
+            <form onSubmit={(e) => e.preventDefault()} className="space-y-2">
+              <input 
+                type="email"
+                placeholder="Enter your email"
+                className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+              />
+              <button 
+                type="submit"
+                className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-xs transition shadow-md flex items-center justify-center gap-2"
+              >
+                Subscribe <Send className="w-3.5 h-3.5" />
+              </button>
+            </form>
           </div>
 
         </div>
 
-        <div className="border-t border-slate-900 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <div>
-            &copy; {new Date().getFullYear()} CognitiveAI Inc. All rights reserved.
-          </div>
-          <div className="flex items-center gap-6">
-            <a href="#" className="hover:text-slate-400 transition">Privacy</a>
-            <a href="#" className="hover:text-slate-400 transition">Terms</a>
+        <div className="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
+          <p>&copy; {new Date().getFullYear()} NexusAI, Inc. All rights reserved.</p>
+          <div className="flex items-center gap-6 mt-4 sm:mt-0">
+            <a href="#" className="hover:text-slate-400 transition">Privacy Policy</a>
+            <a href="#" className="hover:text-slate-400 transition">Terms of Service</a>
             <a href="#" className="hover:text-slate-400 transition">Security</a>
-            <a href="#" className="hover:text-slate-400 transition">Status</a>
           </div>
         </div>
 
       </div>
     </footer>
   );
-};
+}
