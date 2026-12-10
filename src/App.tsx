@@ -1,9 +1,9 @@
 import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import LogoCloud from './components/LogoCloud';
-import InteractiveDemo from './components/InteractiveDemo';
+import SocialProof from './components/SocialProof';
 import Features from './components/Features';
+import DashboardDemo from './components/DashboardDemo';
 import Testimonials from './components/Testimonials';
 import Pricing from './components/Pricing';
 import FAQ from './components/FAQ';
@@ -12,13 +12,13 @@ import Footer from './components/Footer';
 
 export function App() {
   return (
-    <div className="min-h-screen bg-[#020617] text-slate-100 flex flex-col selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-screen bg-slate-950 text-slate-50 font-sans selection:bg-indigo-500 selection:text-white">
       <Navbar />
-      <main className="flex-grow">
+      <main>
         <Hero />
-        <LogoCloud />
-        <InteractiveDemo />
+        <SocialProof />
         <Features />
+        <DashboardDemo />
         <Testimonials />
         <Pricing />
         <FAQ />
