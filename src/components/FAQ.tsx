@@ -1,69 +1,70 @@
 import React, { useState } from 'react';
-import { ChevronDown, ChevronUp, HelpCircle } from 'lucide-react';
+import { ChevronDown, HelpCircle } from 'lucide-react';
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const faqs = [
     {
-      q: "How secure is my company data with OmniPulse?",
-      a: "We take security extremely seriously. OmniPulse is SOC-2 Type II certified, GDPR compliant, and utilizes AES-256 encryption. We never use your private queries or database rows to train public AI models."
+      question: "How secure is my company data when connected to Nexus AI?",
+      answer: "We take security extremely seriously. Nexus AI is SOC-2 Type II and GDPR compliant. All data is encrypted in transit (TLS 1.3) and at rest (AES-256). We never use your proprietary data to train public LLM models."
     },
     {
-      q: "How long does setup take?",
-      a: "Most teams connect their data warehouse (Snowflake, BigQuery, Postgres) or billing provider (Stripe) in under 5 minutes using our one-click secure OAuth integrations."
+      question: "How long does the setup process take?",
+      answer: "Most data warehouses or analytics tools (Snowflake, BigQuery, Stripe, PostgreSQL) can be connected in under 5 minutes using our secure 1-click native connectors."
     },
     {
-      q: "Do I need a data engineer to write SQL queries?",
-      a: "Not at all! OmniPulse AI translates your plain English questions into optimized SQL queries instantly, allowing anyone on your product, marketing, or executive team to analyze data."
+      question: "Can I cancel my subscription at any time?",
+      answer: "Yes, absolutely. You can cancel your subscription directly from your billing dashboard with a single click. No cancellation fees or lengthy phone calls required."
     },
     {
-      q: "Can I cancel my subscription at any time?",
-      a: "Yes, absolutely. You can cancel your subscription directly from your billing dashboard with a single click. No cancellation fees or long-term lock-ins for monthly plans."
+      question: "Do your AI models require SQL knowledge to operate?",
+      answer: "Not at all. Our Autonomous SQL Generator allows anyone on your team to ask complex questions in plain English and instantly receive charts, tables, and insights."
     },
     {
-      q: "What data sources do you support?",
-      a: "We support Snowflake, BigQuery, Redshift, PostgreSQL, MySQL, Stripe, HubSpot, Salesforce, and over 100+ standard SaaS connectors via our secure pipeline partner."
+      question: "Do you offer custom enterprise deployments?",
+      answer: "Yes! For enterprise customers, we offer dedicated VPC deployments, custom fine-tuned neural network models, and bespoke data pipeline integrations. Contact our sales team for details."
     }
   ];
 
   return (
-    <section id="faq" className="py-24 bg-slate-950 relative">
+    <section id="faq" className="py-24 bg-slate-950">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
+        {/* Section Header */}
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-300 text-xs font-semibold mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 text-xs font-semibold mb-4">
             <HelpCircle className="w-3.5 h-3.5" />
             <span>Got Questions?</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
             Frequently Asked Questions
           </h2>
-          <p className="text-slate-300 text-base sm:text-lg">
-            Everything you need to know about getting started with OmniPulse AI.
+          <p className="text-slate-400 text-base">
+            Everything you need to know about Nexus AI platform, security, and billing.
           </p>
         </div>
 
+        {/* Accordion list */}
         <div className="space-y-4">
           {faqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
-              <div 
+              <div
                 key={idx}
-                className="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden transition"
+                className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden transition"
               >
                 <button
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="w-full p-6 text-left flex items-center justify-between gap-4 focus:outline-none"
+                  className="w-full flex items-center justify-between p-6 text-left font-semibold text-white hover:text-indigo-400 transition"
                 >
-                  <span className="font-bold text-white text-base sm:text-lg">{faq.q}</span>
-                  <div className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center flex-shrink-0 text-slate-400">
-                    {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                  </div>
+                  <span className="text-base sm:text-lg">{faq.question}</span>
+                  <ChevronDown className={`w-5 h-5 text-slate-400 transition-transform duration-300 ${isOpen ? 'rotate-180 text-indigo-400' : ''}`} />
                 </button>
+
                 {isOpen && (
                   <div className="px-6 pb-6 text-slate-300 text-sm sm:text-base leading-relaxed border-t border-slate-800/60 pt-4">
-                    {faq.a}
+                    {faq.answer}
                   </div>
                 )}
               </div>
