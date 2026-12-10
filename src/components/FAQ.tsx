@@ -1,49 +1,46 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronUp, HelpCircle } from 'lucide-react';
 
-export const FAQ: React.FC = () => {
+export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const faqs = [
     {
-      question: "How long does it take to connect our data warehouse?",
-      answer: "Setup takes less than 2 minutes. We offer native read-only secure connectors for Snowflake, BigQuery, PostgreSQL, Redshift, and Databricks. Your data never leaves your infrastructure; our neural copilot queries metadata schemas securely."
+      q: "How secure is my company data with OmniPulse?",
+      a: "We take security extremely seriously. OmniPulse is SOC-2 Type II certified, GDPR compliant, and utilizes AES-256 encryption. We never use your private queries or database rows to train public AI models."
     },
     {
-      question: "Is my company data secure and compliant?",
-      answer: "Yes. CognitivePulse is SOC-2 Type II certified and GDPR compliant. We do not use your proprietary business data to train public foundation models. All telemetry streams are encrypted in transit and at rest using AES-256."
+      q: "How long does setup take?",
+      a: "Most teams connect their data warehouse (Snowflake, BigQuery, Postgres) or billing provider (Stripe) in under 5 minutes using our one-click secure OAuth integrations."
     },
     {
-      question: "Can non-technical team members use the AI query copilot?",
-      answer: "Absolutely. Product managers, founders, and marketing leads can ask complex business questions in plain English without knowing SQL. The AI instantly translates prompts into optimized queries and intuitive charts."
+      q: "Do I need a data engineer to write SQL queries?",
+      a: "Not at all! OmniPulse AI translates your plain English questions into optimized SQL queries instantly, allowing anyone on your product, marketing, or executive team to analyze data."
     },
     {
-      question: "What happens after my 14-day free trial?",
-      answer: "You can choose any of our paid plans or your account automatically transitions to our free community tier. No surprise charges, and you can cancel anytime with a single click."
+      q: "Can I cancel my subscription at any time?",
+      a: "Yes, absolutely. You can cancel your subscription directly from your billing dashboard with a single click. No cancellation fees or long-term lock-ins for monthly plans."
     },
     {
-      question: "Do you support custom enterprise LLM deployments?",
-      answer: "Yes! Our Enterprise Neural plan supports custom fine-tuned models hosted in your dedicated VPC with air-gapped security requirements."
+      q: "What data sources do you support?",
+      a: "We support Snowflake, BigQuery, Redshift, PostgreSQL, MySQL, Stripe, HubSpot, Salesforce, and over 100+ standard SaaS connectors via our secure pipeline partner."
     }
   ];
 
-  const toggleFAQ = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
-
   return (
-    <section id="faq" className="py-24 bg-slate-950">
+    <section id="faq" className="py-24 bg-slate-950 relative">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-semibold uppercase tracking-wider text-cyan-400 bg-cyan-950/80 border border-cyan-800 px-3.5 py-1.5 rounded-full">
-            Got Questions?
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mt-4 mb-6">
+        <div className="text-center mb-16">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-300 text-xs font-semibold mb-4">
+            <HelpCircle className="w-3.5 h-3.5" />
+            <span>Got Questions?</span>
+          </div>
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
             Frequently Asked Questions
           </h2>
-          <p className="text-lg text-slate-300">
-            Everything you need to know about the product, billing, and security.
+          <p className="text-slate-300 text-base sm:text-lg">
+            Everything you need to know about getting started with OmniPulse AI.
           </p>
         </div>
 
@@ -53,26 +50,20 @@ export const FAQ: React.FC = () => {
             return (
               <div 
                 key={idx}
-                className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden transition"
+                className="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden transition"
               >
                 <button
-                  onClick={() => toggleFAQ(idx)}
-                  className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none"
+                  onClick={() => setOpenIndex(isOpen ? null : idx)}
+                  className="w-full p-6 text-left flex items-center justify-between gap-4 focus:outline-none"
                 >
-                  <span className="font-semibold text-white text-base sm:text-lg flex items-center gap-3">
-                    <HelpCircle className="w-5 h-5 text-indigo-400 flex-shrink-0" />
-                    {faq.question}
-                  </span>
-                  {isOpen ? (
-                    <ChevronUp className="w-5 h-5 text-cyan-400 flex-shrink-0" />
-                  ) : (
-                    <ChevronDown className="w-5 h-5 text-slate-400 flex-shrink-0" />
-                  )}
+                  <span className="font-bold text-white text-base sm:text-lg">{faq.q}</span>
+                  <div className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center flex-shrink-0 text-slate-400">
+                    {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                  </div>
                 </button>
-
                 {isOpen && (
-                  <div className="px-6 pb-6 pt-0 text-slate-300 text-sm sm:text-base leading-relaxed border-t border-slate-800/60 pt-4">
-                    {faq.answer}
+                  <div className="px-6 pb-6 text-slate-300 text-sm sm:text-base leading-relaxed border-t border-slate-800/60 pt-4">
+                    {faq.a}
                   </div>
                 )}
               </div>
@@ -83,4 +74,4 @@ export const FAQ: React.FC = () => {
       </div>
     </section>
   );
-};
+}
