@@ -1,62 +1,73 @@
-import React from 'react';
-import { Sparkles, ArrowRight, CheckCircle } from 'lucide-react';
+import React, { useState } from 'react';
+import { Sparkles, ArrowRight, CheckCircle2 } from 'lucide-react';
 
-export default function CTA() {
+interface CTAProps {
+  onOpenDemo: () => void;
+}
+
+export const CTA: React.FC<CTAProps> = ({ onOpenDemo }) => {
+  const [email, setEmail] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (email) {
+      setSubmitted(true);
+    }
+  };
+
   return (
-    <section className="py-24 bg-gradient-to-b from-[#090D16] to-[#0F172A] relative overflow-hidden">
-      {/* Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-indigo-600/20 rounded-full blur-[140px] pointer-events-none" />
+    <section className="py-20 bg-slate-900 border-t border-slate-800 text-white relative overflow-hidden">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-indigo-600/15 blur-[150px] rounded-full pointer-events-none" />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="bg-gradient-to-br from-indigo-950 via-slate-900 to-purple-950 rounded-3xl border border-indigo-500/40 p-8 sm:p-16 text-center shadow-2xl relative overflow-hidden">
-          <div className="absolute -right-10 -bottom-10 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/20 border border-indigo-500/40 text-indigo-200 text-xs sm:text-sm font-semibold mb-6">
-            <Sparkles className="w-4 h-4 text-indigo-300" />
+        <div className="bg-gradient-to-b from-indigo-950/80 to-slate-950 rounded-3xl p-8 sm:p-16 border border-indigo-500/30 shadow-2xl text-center">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-900/50 text-indigo-300 text-xs font-semibold mb-6">
+            <Sparkles className="w-4 h-4 text-pink-400" />
             <span>Ready to transform your data workflow?</span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-6 max-w-2xl mx-auto">
-            Start Your Autonomous Analytics Journey Today
+          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-6">
+            Start chatting with your data in minutes
           </h2>
 
-          <p className="text-slate-300 text-lg max-w-xl mx-auto mb-10">
-            Join over 4,000 data teams turning warehouse queries into instant revenue insights with NexusAI.
+          <p className="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto mb-10">
+            Join 2,500+ data-driven teams using NexusAI to automate insights, predict revenue, and eliminate SQL bottlenecks.
           </p>
 
-          <div className="max-w-md mx-auto flex flex-col sm:flex-row gap-3 mb-8">
-            <input
-              type="email"
-              placeholder="Enter your work email..."
-              className="flex-1 bg-slate-950/80 border border-slate-700 rounded-xl px-4 py-3.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition"
-            />
-            <a
-              href="#pricing"
-              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold text-sm shadow-lg shadow-indigo-600/30 transition"
-            >
-              <span>Get Started</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
-          </div>
+          {submitted ? (
+            <div className="bg-emerald-950/60 border border-emerald-500/50 p-6 rounded-2xl max-w-md mx-auto flex items-center justify-center gap-3">
+              <CheckCircle2 className="w-6 h-6 text-emerald-400" />
+              <p className="text-emerald-200 font-medium text-sm">
+                Thanks! We&apos;ve sent your trial activation link to <span className="font-bold underline">{email}</span>
+              </p>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter your work email..."
+                className="flex-1 px-5 py-4 bg-slate-900 border border-slate-800 rounded-2xl text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-2xl shadow-lg shadow-indigo-600/30 transition"
+              >
+                <span>Get Started</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </form>
+          )}
 
-          <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400">
-            <div className="flex items-center gap-1.5">
-              <CheckCircle className="w-4 h-4 text-emerald-400" />
-              <span>14-day free trial</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <CheckCircle className="w-4 h-4 text-emerald-400" />
-              <span>No credit card required</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <CheckCircle className="w-4 h-4 text-emerald-400" />
-              <span>Cancel anytime</span>
-            </div>
-          </div>
+          <p className="text-xs text-slate-400 mt-6">
+            14-day free trial &bull; No credit card required &bull; SOC-2 Compliant
+          </p>
         </div>
       </div>
     </div>
-</div>
 </section>
   );
-}
+};
