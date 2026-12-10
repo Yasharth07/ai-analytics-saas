@@ -2,8 +2,9 @@ import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import SocialProof from './components/SocialProof';
+import InteractiveDemo from './components/InteractiveDemo';
 import Features from './components/Features';
-import LiveDemo from './components/LiveDemo';
+import ROICalculator from './components/ROICalculator';
 import Testimonials from './components/Testimonials';
 import Pricing from './components/Pricing';
 import FAQ from './components/FAQ';
@@ -12,13 +13,14 @@ import Footer from './components/Footer';
 
 export function App() {
   return (
-    <div className="min-h-screen bg-[#0B0F19] text-[#F8FAFC] font-sans antialiased selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-screen bg-[#090D16] text-[#F8FAFC] font-sans selection:bg-indigo-500 selection:text-white">
       <Navbar />
       <main>
         <Hero />
         <SocialProof />
+        <InteractiveDemo />
         <Features />
-        <LiveDemo />
+        <ROICalculator />
         <Testimonials />
         <Pricing />
         <FAQ />
