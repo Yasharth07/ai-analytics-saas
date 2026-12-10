@@ -1,52 +1,62 @@
 import React from 'react';
-import { Shield, Award, Zap, Globe, Users } from 'lucide-react';
+import { Shield, Zap, Globe, Cpu } from 'lucide-react';
 
-export default function SocialProof() {
-  const metrics = [
-    { value: '99.98%', label: 'Query Accuracy', icon: Shield },
-    { value: '$450M+', label: 'Revenue Optimized', icon: Zap },
-    { value: '10x', label: 'Faster Than Traditional BI', icon: Award },
-    { value: '4,000+', label: 'Enterprise Teams', icon: Users },
+export const SocialProof: React.FC = () => {
+  const logos = [
+    { name: 'Acme Corp', icon: Globe },
+    { name: 'Quantum AI', icon: Cpu },
+    { name: 'Vertex Labs', icon: Zap },
+    { name: 'HyperScale', icon: Shield },
+    { name: 'DataStream', icon: Globe },
   ];
 
-  const logos = [
-    'HyperScale', 'DataPulse', 'VentureStack', 'CloudScale', 'OmniFlow', 'NextGen AI'
+  const metrics = [
+    { label: 'Data Points Processed', value: '10B+' },
+    { label: 'Query Speed Improvement', value: '45x' },
+    { label: 'Enterprise Customers', value: '2,500+' },
+    { label: 'Uptime Guarantee', value: '99.99%' },
   ];
 
   return (
-    <section className="py-16 bg-[#090D16] border-y border-slate-800/80">
+    <section className="py-20 bg-slate-900 border-t border-b border-slate-800 text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <p className="text-center text-sm font-semibold uppercase tracking-widest text-slate-400 mb-8">
-          Trusted by data leaders at fast-growing unicorns &amp; Fortune 500 enterprises
+        <p className="text-center text-sm font-semibold text-slate-400 uppercase tracking-widest mb-10">
+          Trusted by data-driven engineering & analytics teams worldwide
         </p>
 
-        {/* Logos */}
-        <div className="grid grid-cols-2 md:grid-cols-6 gap-8 items-center justify-center mb-16 opacity-70">
-          {logos.map((logo, i) => (
-            <div key={i} className="flex items-center justify-center">
-              <span className="text-xl font-bold tracking-tight text-slate-300 font-mono hover:text-white transition cursor-default">
-                {logo}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        {/* Metrics Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-          {metrics.map((item, idx) => {
-            const Icon = item.icon;
+        {/* Logos Grid */}
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 items-center justify-center mb-20">
+          {logos.map((logo, index) => {
+            const IconComponent = logo.icon;
             return (
-              <div key={idx} className="bg-slate-900/50 p-6 rounded-2xl border border-slate-800 text-center hover:border-indigo-500/50 transition">
-                <div className="w-10 h-10 mx-auto rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 mb-4">
-                  <Icon className="w-5 h-5" />
-                </div>
-                <div className="text-3xl md:text-4xl font-extrabold text-white mb-1">{item.value}</div>
-                <div className="text-sm text-slate-400 font-medium">{item.label}</div>
+              <div 
+                key={index}
+                className="flex items-center justify-center gap-3 p-4 rounded-xl bg-slate-950/50 border border-slate-800/80 text-slate-300 hover:text-white hover:border-indigo-500/50 transition duration-300"
+              >
+                <IconComponent className="w-5 h-5 text-indigo-400" />
+                <span className="font-bold tracking-tight text-base">{logo.name}</span>
               </div>
             );
           })}
         </div>
+
+        {/* Metrics Ribbon */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          {metrics.map((metric, index) => (
+            <div 
+              key={index}
+              className="bg-slate-950/60 p-6 rounded-2xl border border-slate-800 text-center"
+            >
+              <div className="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-indigo-400 to-pink-400 bg-clip-text text-transparent mb-2">
+                {metric.value}
+              </div>
+              <div className="text-sm text-slate-400 font-medium">
+                {metric.label}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
-}
+};
