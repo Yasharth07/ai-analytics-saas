@@ -3,7 +3,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import SocialProof from './components/SocialProof';
 import Features from './components/Features';
-import DashboardDemo from './components/DashboardDemo';
+import LiveDemo from './components/LiveDemo';
 import Testimonials from './components/Testimonials';
 import Pricing from './components/Pricing';
 import FAQ from './components/FAQ';
@@ -12,13 +12,13 @@ import Footer from './components/Footer';
 
 export function App() {
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-50 font-sans selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-screen bg-[#030712] text-[#F3F4F6] selection:bg-indigo-500 selection:text-white">
       <Navbar />
       <main>
         <Hero />
         <SocialProof />
         <Features />
-        <DashboardDemo />
+        <LiveDemo />
         <Testimonials />
         <Pricing />
         <FAQ />
