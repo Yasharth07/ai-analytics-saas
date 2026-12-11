@@ -1,74 +1,77 @@
 import React, { useState } from 'react';
-import { ChevronDown, HelpCircle } from 'lucide-react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const faqs = [
     {
-      question: 'How secure is our enterprise data with CognitiveAI?',
-      answer: 'We maintain SOC2 Type II certification, end-to-end AES-256 encryption, and a strict zero-retention LLM policy. Your raw data is never used to train public foundational AI models.',
+      q: "How secure is my corporate database when connected to CognitiveIQ?",
+      a: "We take security extremely seriously. CognitiveIQ is SOC 2 Type II certified and GDPR compliant. All data is encrypted in transit and at rest using AES-256. We also offer zero-data-retention options and private VPC / on-premise deployment for enterprise accounts."
     },
     {
-      question: 'How long does it take to connect our data warehouse?',
-      answer: 'Most data warehouses like Snowflake, BigQuery, and PostgreSQL take under 5 minutes to connect using our secure OAuth or read-only credential integrations.',
+      q: "Do team members need to know SQL to use the platform?",
+      a: "Not at all. The core superpower of CognitiveIQ is its natural language query engine. Anyone on your marketing, product, or executive team can type questions in plain English and instantly receive clean charts, summaries, and SQL breakdowns."
     },
     {
-      question: 'Can non-technical team members use the natural language query?',
-      answer: 'Yes! That is the core advantage of CognitiveAI. Anyone in marketing, sales, or executive leadership can ask questions in plain English without knowing SQL.',
+      q: "How long does it take to set up initial integrations?",
+      a: "Most data warehouses like Snowflake, BigQuery, and Postgres can be connected in under 5 minutes through our secure OAuth connectors or read-only connection strings."
     },
     {
-      question: 'Can I cancel or change my subscription anytime?',
-      answer: 'Absolutely. You can upgrade, downgrade, or cancel your subscription directly from your billing dashboard with no cancellation penalties.',
+      q: "Can I cancel my subscription at any time?",
+      a: "Yes. You can cancel your subscription instantly from your workspace settings with a single click. There are no long-term lock-ins for monthly plans."
     },
     {
-      question: 'Do you offer custom enterprise deployment options?',
-      answer: 'Yes, our Enterprise plan includes dedicated VPC deployment, custom LLM fine-tuning, and tailored data pipeline engineering.',
-    },
+      q: "What kind of support is included during the free trial?",
+      a: "All trial users have access to 24/7 live chat support, documentation, and automated onboarding walkthroughs to ensure you get immediate value."
+    }
   ];
 
   return (
-    <section id="faq" className="py-28 bg-[#030712] relative">
-      <div className="max-w-4xl mx-auto px-6">
-        {/* Header */}
+    <section id="faq" className="py-24 bg-slate-950">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-semibold mb-4">
-            <HelpCircle className="w-3.5 h-3.5" />
-            <span>Frequently Asked Questions</span>
-          </div>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight mb-6">
-            Got Questions? We Have Answers.
+          <span className="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 uppercase tracking-wider">
+            Got Questions?
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mt-4 mb-4">
+            Frequently Asked Questions
           </h2>
-          <p className="text-slate-400 text-base md:text-lg">
-            Everything you need to know about the product, security, and billing.
+          <p className="text-slate-400 text-base sm:text-lg">
+            Everything you need to know about the product and billing.
           </p>
         </div>
 
-        {/* Accordion List */}
         <div className="space-y-4">
-          {faqs.map((faq, idx) => {
-            const isOpen = openIndex === idx;
+          {faqs.map((faq, index) => {
+            const isOpen = openIndex === index;
             return (
               <div
-                key={idx}
-                className="bg-slate-900/60 border border-slate-800 rounded-2xl overflow-hidden transition"
+                key={index}
+                className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden transition"
               >
                 <button
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-white hover:text-indigo-400 transition"
+                  onClick={() => setOpenIndex(isOpen ? null : index)}
+                  className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none"
                 >
-                  <span className="text-base md:text-lg">{faq.question}</span>
-                  <ChevronDown className={`w-5 h-5 text-slate-400 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180 text-indigo-400' : ''}`} />
+                  <span className="font-semibold text-white text-base">
+                    {faq.q}
+                  </span>
+                  <div className="p-1 rounded-lg bg-slate-800 text-slate-300 flex-shrink-0">
+                    {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                  </div>
                 </button>
                 {isOpen && (
-                  <div className="px-6 pb-6 text-slate-300 text-sm md:text-base leading-relaxed border-t border-slate-800/60 pt-4">
-                    {faq.answer}
+                  <div className="px-6 pb-6 text-sm text-slate-300 leading-relaxed border-t border-slate-800/60 pt-4">
+                    {faq.a}
                   </div>
                 )}
               </div>
             );
           })}
         </div>
+
       </div>
     </section>
   );
