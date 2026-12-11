@@ -1,29 +1,29 @@
 import React from 'react';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import SocialProof from './components/SocialProof';
-import Features from './components/Features';
-import LiveDemo from './components/LiveDemo';
-import Testimonials from './components/Testimonials';
-import Pricing from './components/Pricing';
-import FAQ from './components/FAQ';
-import CTA from './components/CTA';
-import Footer from './components/Footer';
+import { Navbar } from './components/Navbar';
+import { Hero } from './components/Hero';
+import { SocialProof } from './components/SocialProof';
+import { Features } from './components/Features';
+import { InteractiveDemo } from './components/InteractiveDemo';
+import { RoiCalculator } from './components/RoiCalculator';
+import { Testimonials } from './components/Testimonials';
+import { Pricing } from './components/Pricing';
+import { Faq } from './components/Faq';
+import { Cta } from './components/Cta';
+import { Footer } from './components/Footer';
 
 export function App() {
   return (
-    <div className="min-h-screen bg-[#030712] text-[#F3F4F6] selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-screen bg-[#090D16] text-[#F8FAFC] selection:bg-indigo-500 selection:text-white">
       <Navbar />
-      <main>
-        <Hero />
-        <SocialProof />
-        <Features />
-        <LiveDemo />
-        <Testimonials />
-        <Pricing />
-        <FAQ />
-        <CTA />
-      </main>
+      <Hero />
+      <SocialProof />
+      <Features />
+      <InteractiveDemo />
+      <RoiCalculator />
+      <Testimonials />
+      <Pricing />
+      <Faq />
+      <Cta />
       <Footer />
     </div>
   );
