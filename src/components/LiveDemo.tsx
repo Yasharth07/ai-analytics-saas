@@ -1,150 +1,159 @@
 import React, { useState } from 'react';
-import { Sparkles, Send, Terminal, Loader2, BarChart2, ArrowRight } from 'lucide-react';
+import { Sparkles, Send, Bot, User, BarChart2, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 
-export const LiveDemo: React.FC = () => {
+export default function LiveDemo() {
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<any | null>(null);
+  const [messages, setMessages] = useState([
+    {
+      sender: 'bot',
+      text: 'Hello! I am your Cognitive AI Data Analyst. Ask me any business or financial question below to test my analytical engine.',
+      type: 'text',
+    }
+  ]);
 
   const sampleQueries = [
-    'Show forecasted ARR for Q3 by region',
-    'Identify top 3 churn risk segments',
-    'Analyze server latency spikes in us-east-1'
+    'Show monthly revenue growth for 2024',
+    'What is our projected customer churn next quarter?',
+    'Compare regional sales performance'
   ];
 
-  const handleRunQuery = (text: string) => {
-    const q = text || query;
-    if (!q) return;
+  const handleSearch = (textToRun?: string) => {
+    const q = textToRun || query;
+    if (!q.trim()) return;
+
+    const newMsg = { sender: 'user', text: q, type: 'text' };
+    setMessages(prev => [...prev, newMsg]);
+    if (!textToRun) setQuery('');
     setLoading(true);
-    setResult(null);
 
     setTimeout(() => {
+      let botReply = {
+        sender: 'bot',
+        text: `Analysis complete for: "${q}". Based on 1.4M synchronized transaction records, here is your real-time breakdown:`,
+        type: 'chart',
+        data: [45, 62, 88, 74, 98, 120]
+      };
+      setMessages(prev => [...prev, botReply]);
       setLoading(false);
-      setResult({
-        query: q,
-        sql: `SELECT region, SUM(arr) as projected_arr FROM telemetry WHERE date >= CURRENT_DATE - INTERVAL '90 days' GROUP BY 1 ORDER BY 2 DESC;`,
-        insights: [
-          'North America leads with $18.4M projected ARR (up 24% YoY).',
-          'EMEA shows high enterprise conversion velocity.',
-          'APAC churn risk remains under 1.2% threshold.'
-        ],
-        confidence: '99.4%'
-      });
-    }, 1200);
+    }, 900);
   };
 
   return (
-    <section id="demo" className="py-24 bg-slate-900 border-y border-slate-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+    <section id="demo" className="py-28 bg-[#090D16] border-y border-slate-900 relative">
+      <div className="max-w-6xl mx-auto px-6">
+        {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-semibold uppercase tracking-wider text-indigo-400 bg-indigo-950/80 border border-indigo-800 px-3.5 py-1.5 rounded-full">
-            Interactive Playground
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mt-4 mb-6">
-            Test drive our AI Analyst right now
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold mb-4">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Interactive AI Sandbox</span>
+          </div>
+          <h2 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight mb-6">
+            Test Drive CognitiveAI Right Now
           </h2>
-          <p className="text-lg text-slate-300">
-            Type any business question below or click a sample prompt to see instant AI SQL generation and predictive analysis.
+          <p className="text-slate-400 text-base md:text-lg">
+            Type a query or click one of the preset prompts to experience instant natural language intelligence.
           </p>
         </div>
 
-        {/* Query Input Box */}
-        <div className="max-w-4xl mx-auto bg-slate-950 p-6 sm:p-8 rounded-3xl border border-slate-800 shadow-2xl mb-8">
-          <div className="flex flex-col sm:flex-row gap-3 mb-4">
-            <div className="relative flex-1">
-              <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                <Sparkles className="w-5 h-5 text-indigo-400" />
-              </div>
-              <input
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                onKeyDown={(e) => e.key === 'Enter' && handleRunQuery(query)}
-                placeholder="e.g., What is our projected user growth next quarter?"
-                className="w-full pl-12 pr-4 py-4 rounded-2xl bg-slate-900 border border-slate-700 text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400 transition text-sm sm:text-base"
-              />
+        {/* Chat / Query Simulator Window */}
+        <div className="bg-slate-950 rounded-2xl border border-slate-800 shadow-2xl overflow-hidden max-w-4xl mx-auto">
+          {/* Window Bar */}
+          <div className="bg-slate-900 px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <div className="w-3 h-3 rounded-full bg-rose-500/80" />
+              <div className="w-3 h-3 rounded-full bg-amber-500/80" />
+              <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
+              <span className="ml-3 text-xs text-slate-400 font-mono">cognitive-ai-query-engine.v4</span>
             </div>
-            <button
-              onClick={() => handleRunQuery(query)}
-              disabled={loading}
-              className="px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-500 hover:opacity-95 text-white font-semibold flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/30 transition"
-            >
-              {loading ? (
-                <Loader2 className="w-5 h-5 animate-spin" />
-              ) : (
-                <>
-                  <span>Run AI Query</span>
-                  <Send className="w-4 h-4" />
-                </>
-              )}
-            </button>
+            <div className="flex items-center gap-2 text-xs text-indigo-400">
+              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              <span>Model Ready (GPT-4o Enterprise)</span>
+            </div>
           </div>
 
-          {/* Sample Chips */}
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs text-slate-400 font-medium mr-2">Sample queries:</span>
+          {/* Chat Messages Area */}
+          <div className="p-6 md:p-8 min-h-[360px] max-h-[500px] overflow-y-auto space-y-6">
+            {messages.map((m, idx) => (
+              <div key={idx} className={`flex items-start gap-4 ${m.sender === 'user' ? 'flex-row-reverse' : ''}`}>
+                <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                  m.sender === 'user' ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-emerald-400 border border-slate-700'
+                }`}>
+                  {m.sender === 'user' ? <User className="w-5 h-5" /> : <Bot className="w-5 h-5" />}
+                </div>
+                <div className={`max-w-xl rounded-2xl p-4 text-sm ${
+                  m.sender === 'user' ? 'bg-indigo-600 text-white rounded-tr-none' : 'bg-slate-900 border border-slate-800 text-slate-200 rounded-tl-none'
+                }`}>
+                  <p className="leading-relaxed mb-3">{m.text}</p>
+                  {m.type === 'chart' && (
+                    <div className="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                      <div className="flex items-center justify-between mb-3">
+                        <span className="text-xs font-semibold text-slate-300">Generated Analytics Report</span>
+                        <span className="text-xs text-emerald-400 font-mono">+41.8% vs last period</span>
+                      </div>
+                      <div className="h-28 flex items-end gap-2 pt-2">
+                        {m.data?.map((val, i) => (
+                          <div key={i} className="flex-1 bg-indigo-600/80 hover:bg-indigo-500 rounded-t transition" style={{ height: `${val}%` }} />
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+            {loading && (
+              <div className="flex items-center gap-4">
+                <div className="w-9 h-9 rounded-xl bg-slate-800 text-emerald-400 border border-slate-700 flex items-center justify-center">
+                  <Bot className="w-5 h-5 animate-pulse" />
+                </div>
+                <div className="bg-slate-900 border border-slate-800 text-slate-400 px-4 py-3 rounded-2xl rounded-tl-none text-sm flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-indigo-400 animate-bounce" />
+                  <span className="w-2 h-2 rounded-full bg-indigo-400 animate-bounce [animation-delay:0.2s]" />
+                  <span className="w-2 h-2 rounded-full bg-indigo-400 animate-bounce [animation-delay:0.4s]" />
+                  <span className="ml-2 text-xs">Analyzing enterprise data sources...</span>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Preset Query Pills */}
+          <div className="px-6 py-3 bg-slate-900/50 border-t border-slate-800/80 flex flex-wrap items-center gap-2">
+            <span className="text-xs font-medium text-slate-400 mr-2">Try asking:</span>
             {sampleQueries.map((sq, i) => (
               <button
                 key={i}
-                onClick={() => {
-                  setQuery(sq);
-                  handleRunQuery(sq);
-                }}
-                className="text-xs bg-slate-900 hover:bg-slate-800 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-800 transition"
+                onClick={() => handleSearch(sq)}
+                className="text-xs bg-slate-800 hover:bg-indigo-600/30 hover:border-indigo-500/50 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700 transition"
               >
                 {sq}
               </button>
             ))}
           </div>
-        </div>
 
-        {/* Results Box */}
-        {result && (
-          <div className="max-w-4xl mx-auto bg-slate-950 p-6 sm:p-8 rounded-3xl border border-cyan-500/40 shadow-2xl animate-in space-y-6">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-800">
-              <div className="flex items-center gap-2">
-                <Terminal className="w-5 h-5 text-cyan-400" />
-                <span className="font-bold text-white text-sm">AI Query Result Analysis</span>
-              </div>
-              <span className="text-xs font-mono text-emerald-400 bg-emerald-950/60 px-3 py-1 rounded border border-emerald-800">
-                Confidence: {result.confidence}
-              </span>
-            </div>
-
-            <div>
-              <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Generated SQL</div>
-              <div className="bg-slate-900 p-4 rounded-xl border border-slate-800 font-mono text-xs text-indigo-300 overflow-x-auto">
-                {result.sql}
-              </div>
-            </div>
-
-            <div>
-              <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Key AI Insights</div>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {result.insights.map((ins: string, idx: number) => (
-                  <div key={idx} className="bg-slate-900 p-4 rounded-xl border border-slate-800 flex flex-col justify-between">
-                    <p className="text-xs text-slate-200 font-medium mb-3">{ins}</p>
-                    <div className="flex items-center gap-1 text-[10px] text-cyan-400">
-                      <BarChart2 className="w-3 h-3" /> Verified metric
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="pt-4 flex justify-end">
-              <a
-                href="#pricing"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition"
-              >
-                Unlock full data warehouse connectors <ArrowRight className="w-4 h-4" />
-              </a>
-            </div>
+          {/* Input Box */}
+          <div className="p-4 bg-slate-900 border-t border-slate-800 flex items-center gap-3">
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
+              placeholder="Ask any question about your data in plain English..."
+              className="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition"
+            />
+            <button
+              onClick={() => handleSearch()}
+              className="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm transition flex items-center gap-2 shadow-lg shadow-indigo-600/20"
+            >
+              <span>Run Query</span>
+              <Send className="w-4 h-4" />
+            </button>
           </div>
-        )}
-
+        </div>
       </div>
-    </section>
+    </div>
+</div>
+</div>
+</div>
+</section>
   );
-};
+}
