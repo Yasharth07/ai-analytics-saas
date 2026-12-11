@@ -1,121 +1,176 @@
-import React from 'react';
-import { Cpu, Zap, LineChart, ShieldCheck, Database, Bot, ArrowUpRight } from 'lucide-react';
+import React, { useState } from 'react';
+import { MessageSquareCode, LineChart, Cpu, Lock, Zap, RefreshCw, ArrowRight, Check } from 'lucide-react';
 
-export const Features: React.FC = () => {
+export default function Features() {
+  const [activeTab, setActiveTab] = useState(0);
+
+  const featuresList = [
+    {
+      title: 'Natural Language BI',
+      tagline: 'Talk to your database like a senior data analyst',
+      description: 'Skip writing complex SQL joins and python scripts. Type questions like "What caused our churn spike last Tuesday?" and get instant visual answers.',
+      icon: MessageSquareCode,
+      metrics: '10x Faster Time-to-Insight',
+      highlights: [
+        'Zero SQL required for non-technical stakeholders',
+        'Context-aware memory across multi-turn conversations',
+        'Automatic chart and graph type recommendation'
+      ]
+    },
+    {
+      title: 'Autonomous Forecasting',
+      tagline: 'Predict churn, demand, and cash flow with 98.2% accuracy',
+      description: 'Our proprietary transformer models continuously scan your historical metrics to forecast future trends before they impact your bottom line.',
+      icon: LineChart,
+      metrics: '98.2% Predictive Accuracy',
+      highlights: [
+        'Automated Monte Carlo simulations',
+        'Real-time confidence intervals for all projections',
+        'Early warning alerts for metric anomalies'
+      ]
+    },
+    {
+      title: 'Enterprise Data Mesh',
+      tagline: 'Connect Snowflake, Postgres, BigQuery and REST APIs in seconds',
+      description: 'Unified connectors with automated schema mapping. Bring all your siloed data sources into a single blazing-fast vector semantic layer.',
+      icon: Cpu,
+      metrics: '50+ Native Integrations',
+      highlights: [
+        'Zero-ETL direct database querying',
+        'Auto-updating vector embeddings for unstructured data',
+        'Real-time streaming ingestion pipelines'
+      ]
+    },
+    {
+      title: 'Bank-Grade Security',
+      tagline: 'Your corporate data stays private, encrypted, and compliant',
+      description: 'We adhere to the strictest security standards including SOC 2 Type II, HIPAA, GDPR, and end-to-end AES-256 encryption at rest.',
+      icon: Lock,
+      metrics: 'SOC2 Type II & GDPR Ready',
+      highlights: [
+        'Role-based access control (RBAC) down to row level',
+        'On-premise deployment options for air-gapped networks',
+        'Zero data retention policy for AI model training'
+      ]
+    },
+  ];
+
   return (
-    <section id="features" className="py-28 bg-[#090D16] relative">
-      <div className="max-w-7xl mx-auto px-6">
+    <section id="features" className="py-24 bg-slate-950 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-950/60 border border-indigo-800/50 text-indigo-400 text-xs font-semibold mb-4">
-            <Cpu className="w-4 h-4" />
-            <span>Next-Gen Architecture</span>
-          </div>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight mb-4">
-            Engineered for Extreme Speed & Deep AI Insights
+          <span className="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 uppercase tracking-wider">
+            Next-Gen Capabilities
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mt-4 mb-4">
+            Engineered for Modern Data Teams
           </h2>
-          <p className="text-slate-400 text-base md:text-lg">
-            Everything your data team needs to replace brittle SQL pipelines with autonomous neural analytics.
+          <p className="text-slate-400 text-base sm:text-lg">
+            Everything you need to transform passive business metrics into active revenue growth.
           </p>
         </div>
 
-        {/* Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Card 1: Predictive Modeling */}
-          <div className="md:col-span-2 bg-gradient-to-br from-slate-900 to-slate-950 p-8 rounded-3xl border border-slate-800 relative overflow-hidden flex flex-col justify-between group hover:border-indigo-500/50 transition">
-            <div className="absolute top-0 right-0 w-80 h-80 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none" />
+        {/* Tab Selection */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-4xl mx-auto mb-12">
+          {featuresList.map((item, idx) => {
+            const Icon = item.icon;
+            const isActive = activeTab === idx;
+            return (
+              <button
+                key={idx}
+                onClick={() => setActiveTab(idx)}
+                className={`flex flex-col items-start p-4 rounded-xl border text-left transition-all ${
+                  isActive 
+                    ? 'bg-indigo-600/10 border-indigo-500/50 text-white shadow-lg shadow-indigo-500/10' 
+                    : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:bg-slate-900 hover:text-slate-200'
+                }`}
+              >
+                <div className={`p-2.5 rounded-lg mb-3 ${isActive ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-400'}`}>
+                  <Icon className="w-5 h-5" />
+                </div>
+                <span className="font-semibold text-sm mb-1 text-white">{item.title}</span>
+                <span className="text-xs text-indigo-400 font-mono">{item.metrics}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Active Tab Detail Card */}
+        <div className="max-w-4xl mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-10 shadow-xl">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center mb-6 border border-indigo-500/30">
-                <LineChart className="w-6 h-6" />
+              <div className="inline-block px-3 py-1 rounded bg-indigo-500/10 text-indigo-400 text-xs font-semibold mb-3">
+                {featuresList[activeTab].metrics}
               </div>
-              <h3 className="text-2xl font-bold text-white mb-3">Autonomous Predictive Modeling</h3>
-              <p className="text-slate-400 max-w-xl text-sm leading-relaxed">
-                Stop waiting on data science backlogs. CognitivePulse automatically trains deep neural networks on your warehouse tables, continuously forecasting revenue, churn, and inventory requirements.
+              <h3 className="text-2xl sm:text-3xl font-bold text-white mb-3">
+                {featuresList[activeTab].title}
+              </h3>
+              <p className="text-indigo-300 text-sm font-medium mb-4">
+                {featuresList[activeTab].tagline}
               </p>
-            </div>
-
-            <div className="mt-8 pt-6 border-t border-slate-800/80 flex items-center justify-between">
-              <div className="flex items-center gap-3 text-xs text-slate-400">
-                <span className="px-2.5 py-1 rounded-md bg-slate-800 text-indigo-300 font-mono">Auto-ARIMA</span>
-                <span className="px-2.5 py-1 rounded-md bg-slate-800 text-indigo-300 font-mono">Transformer LLM</span>
-              </div>
-              <span className="text-indigo-400 text-sm font-semibold flex items-center gap-1 group-hover:translate-x-1 transition">
-                Learn more <ArrowUpRight className="w-4 h-4" />
-              </span>
-            </div>
-          </div>
-
-          {/* Card 2: Real-time Streaming */}
-          <div className="bg-gradient-to-br from-slate-900 to-slate-950 p-8 rounded-3xl border border-slate-800 relative overflow-hidden flex flex-col justify-between group hover:border-indigo-500/50 transition">
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-emerald-600/20 text-emerald-400 flex items-center justify-center mb-6 border border-emerald-500/30">
-                <Zap className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-bold text-white mb-3">Sub-Second Streaming</h3>
-              <p className="text-slate-400 text-sm leading-relaxed">
-                Process millions of events per second with in-memory columnar indexing. Real-time anomaly alerts sent straight to Slack or PagerDuty.
+              <p className="text-slate-300 text-sm leading-relaxed mb-6">
+                {featuresList[activeTab].description}
               </p>
-            </div>
-            <div className="mt-8 pt-6 border-t border-slate-800/80">
-              <div className="w-full bg-slate-800/80 rounded-full h-2 overflow-hidden">
-                <div className="bg-emerald-400 h-full w-[94%] rounded-full" />
-              </div>
-              <div className="flex justify-between items-center mt-2 text-[11px] text-slate-400">
-                <span>Stream Health</span>
-                <span className="text-emerald-400 font-bold">99.999% uptime</span>
-              </div>
-            </div>
-          </div>
 
-          {/* Card 3: Natural Language BI */}
-          <div className="bg-gradient-to-br from-slate-900 to-slate-950 p-8 rounded-3xl border border-slate-800 relative overflow-hidden flex flex-col justify-between group hover:border-indigo-500/50 transition">
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-violet-600/20 text-violet-400 flex items-center justify-center mb-6 border border-violet-500/30">
-                <Bot className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-bold text-white mb-3">Natural Language Queries</h3>
-              <p className="text-slate-400 text-sm leading-relaxed">
-                Ask complex business questions in plain English. &quot;What caused the spike in EMEA churn last Tuesday?&quot; and get instant visual answers.
-              </p>
-            </div>
-            <div className="mt-8 pt-6 border-t border-slate-800/80 text-xs font-mono text-violet-300 bg-violet-950/40 p-3 rounded-xl border border-violet-900/30">
-              &gt; Query: Show top 5 LTV segments in Q3
-            </div>
-          </div>
+              <ul className="space-y-3 mb-6">
+                {featuresList[activeTab].highlights.map((h, i) => (
+                  <li key={i} className="flex items-start gap-2.5 text-sm text-slate-300">
+                    <div className="p-1 rounded-full bg-emerald-500/10 text-emerald-400 mt-0.5">
+                      <Check className="w-3.5 h-3.5" />
+                    </div>
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
 
-          {/* Card 4: Enterprise Security */}
-          <div className="md:col-span-2 bg-gradient-to-br from-slate-900 to-slate-950 p-8 rounded-3xl border border-slate-800 relative overflow-hidden flex flex-col justify-between group hover:border-indigo-500/50 transition">
-            <div className="absolute bottom-0 right-0 w-80 h-80 bg-emerald-600/10 rounded-full blur-3xl pointer-events-none" />
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-              <div>
-                <div className="w-12 h-12 rounded-2xl bg-blue-600/20 text-blue-400 flex items-center justify-center mb-6 border border-blue-500/30">
-                  <ShieldCheck className="w-6 h-6" />
-                </div>
-                <h3 className="text-2xl font-bold text-white mb-3">Bank-Grade Data Governance</h3>
-                <p className="text-slate-400 text-sm leading-relaxed">
-                  End-to-end encryption with zero data retention for AI training. SOC2 Type II, HIPAA, and GDPR compliant out of the box with granular role-based access control (RBAC).
-                </p>
+              <a 
+                href="#pricing" 
+                className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-400 hover:text-indigo-300"
+              >
+                <span>Explore {featuresList[activeTab].title} in action</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
+
+            {/* Feature Mock Graphic */}
+            <div className="bg-slate-950 border border-slate-800/80 rounded-xl p-6 relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-600/10 blur-3xl rounded-full" />
+              
+              <div className="flex items-center justify-between mb-4 pb-4 border-b border-slate-800">
+                <span className="text-xs font-mono text-slate-400">Simulation Engine v3</span>
+                <span className="text-xs text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">Active Pipeline</span>
               </div>
-              <div className="space-y-3">
-                <div className="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 flex items-center justify-between text-xs">
-                  <span className="text-slate-300 font-medium">AES-256 Encryption at Rest</span>
-                  <span className="text-emerald-400 font-bold">Verified</span>
+
+              <div className="space-y-4">
+                <div className="p-3 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 font-mono">
+                  &gt; cognitive-iq run model --target=arr_growth
                 </div>
-                <div className="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 flex items-center justify-between text-xs">
-                  <span className="text-slate-300 font-medium">Zero-Data Retention Policy</span>
-                  <span className="text-emerald-400 font-bold">Active</span>
+                <div className="p-4 rounded-lg bg-indigo-950/30 border border-indigo-800/40">
+                  <div className="text-xs text-indigo-300 font-semibold mb-1">AI Analysis Result:</div>
+                  <p className="text-xs text-slate-300 leading-relaxed">
+                    Identified positive correlation between onboarding completion speed and 12-month LTV (+42%). Recommendation: Streamline step 3 of user flow.
+                  </p>
                 </div>
-                <div className="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 flex items-center justify-between text-xs">
-                  <span className="text-slate-300 font-medium">Column-Level Masking</span>
-                  <span className="text-emerald-400 font-bold">Enabled</span>
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="p-3 bg-slate-900 rounded border border-slate-800 text-center">
+                    <div className="text-lg font-bold text-white">99.4%</div>
+                    <div className="text-[10px] text-slate-400">Confidence Score</div>
+                  </div>
+                  <div className="p-3 bg-slate-900 rounded border border-slate-800 text-center">
+                    <div className="text-lg font-bold text-emerald-400">+$420K</div>
+                    <div className="text-[10px] text-slate-400">Est. Value Impact</div>
+                  </div>
                 </div>
               </div>
+
             </div>
           </div>
         </div>
+
       </div>
     </div>
-</div>
-</div>
 </section>
   );
-};
+}
