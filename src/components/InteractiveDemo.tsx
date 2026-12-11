@@ -1,157 +1,194 @@
 import React, { useState } from 'react';
-import { BarChart2, TrendingUp, Users, DollarSign, Activity, RefreshCw } from 'lucide-react';
+import { Sparkles, Send, Bot, User, BarChart3, TrendingUp, RefreshCw, Layers } from 'lucide-react';
 
-export const InteractiveDemo: React.FC = () => {
-  const [metric, setMetric] = useState<'revenue' | 'users' | 'conversion'>('revenue');
-  const [timeframe, setTimeframe] = useState<'q1' | 'q2' | 'q3' | 'q4'>('q4');
+export default function InteractiveDemo() {
+  const [query, setQuery] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [activeResult, setActiveResult] = useState({
+    question: 'Show me Q3 revenue breakdown by enterprise tier',
+    sql: 'SELECT tier, SUM(arr) AS total_arr FROM subscriptions WHERE quarter = \'Q3\' GROUP BY tier ORDER BY total_arr DESC;',
+    insight: 'Enterprise Tier accounts for 68% of total Q3 revenue ($10.2M), driven by a 45% expansion in the Fintech sector.',
+    chartData: [
+      { label: 'Tier 1 (Enterprise)', value: '$10.2M', pct: '68%' },
+      { label: 'Tier 2 (Growth)', value: '$3.4M', pct: '22%' },
+      { label: 'Tier 3 (Self-Serve)', value: '$1.5M', pct: '10%' }
+    ]
+  });
 
-  const dataMap = {
-    revenue: {
-      title: 'Projected Net Revenue',
-      value: timeframe === 'q4' ? '$14,820,400' : timeframe === 'q3' ? '$11,200,000' : timeframe === 'q2' ? '$8,900,000' : '$6,400,000',
-      change: '+34.2% AI Confidence',
-      bars: [45, 60, 52, 70, 85, 80, 95, 100, 110, 125, 135, 148],
-    },
-    users: {
-      title: 'Active Enterprise Users',
-      value: timeframe === 'q4' ? '48,290' : timeframe === 'q3' ? '38,100' : timeframe === 'q2' ? '27,400' : '19,200',
-      change: '+18.5% MoM Growth',
-      bars: [30, 45, 50, 62, 70, 75, 82, 90, 96, 105, 112, 120],
-    },
-    conversion: {
-      title: 'Trial-to-Paid Conversion',
-      value: timeframe === 'q4' ? '14.8%' : timeframe === 'q3' ? '12.4%' : timeframe === 'q2' ? '10.1%' : '8.5%',
-      change: '+4.3% via AI Nudges',
-      bars: [25, 30, 35, 42, 50, 58, 65, 72, 80, 88, 94, 102],
-    },
+  const samplePrompts = [
+    'Show me Q3 revenue breakdown by enterprise tier',
+    'What is our projected customer churn for next month?',
+    'Which marketing channel has the highest LTV:CAC ratio?',
+    'Identify top 5 accounts at risk of downgrading'
+  ];
+
+  const handleSimulate = (promptText: string) => {
+    setLoading(true);
+    setQuery(promptText);
+    setTimeout(() => {
+      if (promptText.includes('churn')) {
+        setActiveResult({
+          question: promptText,
+          sql: 'SELECT customer_id, health_score FROM analytics_log WHERE health_score < 40 AND last_login > 14;',
+          insight: 'Projected churn for next month is 1.2% (down 0.4% from last month). 14 accounts flagged for proactive CS outreach.',
+          chartData: [
+            { label: 'At-Risk Accounts', value: '14 accounts', pct: '1.2%' },
+            { label: 'Healthy Accounts', value: '1,120 accounts', pct: '98.8%' }
+          ]
+        });
+      } else if (promptText.includes('marketing') || promptText.includes('channel')) {
+        setActiveResult({
+          question: promptText,
+          sql: 'SELECT channel, AVG(ltv)/AVG(cac) AS ratio FROM attribution GROUP BY channel ORDER BY ratio DESC;',
+          insight: 'Organic Search and LinkedIn ABM campaigns lead with an LTV:CAC ratio of 6.4x, outperforming paid social by 2.1x.',
+          chartData: [
+            { label: 'LinkedIn ABM', value: '6.4x ROI', pct: '42%' },
+            { label: 'Organic Search', value: '5.8x ROI', pct: '38%' },
+            { label: 'Paid Ads', value: '2.9x ROI', pct: '20%' }
+          ]
+        });
+      } else {
+        setActiveResult({
+          question: promptText,
+          sql: 'SELECT tier, SUM(arr) AS total_arr FROM subscriptions GROUP BY tier;',
+          insight: 'Enterprise tier continues to outperform expectations with steady MoM growth across all geographic regions.',
+          chartData: [
+            { label: 'Tier 1 (Enterprise)', value: '$10.2M', pct: '68%' },
+            { label: 'Tier 2 (Growth)', value: '$3.4M', pct: '22%' },
+            { label: 'Tier 3 (Self-Serve)', value: '$1.5M', pct: '10%' }
+          ]
+        });
+      }
+      setLoading(false);
+    }, 600);
   };
 
-  const current = dataMap[metric];
-
   return (
-    <section id="demo" className="py-28 bg-[#090D16] border-t border-slate-800/80">
-      <div className="max-w-7xl mx-auto px-6">
+    <section id="demo" className="py-24 bg-slate-900/40 border-y border-slate-800/80">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-950/60 border border-indigo-800/50 text-indigo-400 text-xs font-semibold mb-4">
-            <Activity className="w-4 h-4" />
-            <span>Live Sandbox Preview</span>
-          </div>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight mb-4">
-            Explore the CognitivePulse Dashboard
+          <span className="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 uppercase tracking-wider">
+            Interactive Sandbox
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mt-4 mb-4">
+            Test Natural Language Analytics
           </h2>
-          <p className="text-slate-400 text-base md:text-lg">
-            Test drive our real-time forecasting engine. Switch metrics and timeframes instantly.
+          <p className="text-slate-400 text-base sm:text-lg">
+            Click any sample question below to experience how CognitiveIQ instantly translates human questions into enterprise insights.
           </p>
         </div>
 
-        {/* Interactive Sandbox Container */}
-        <div className="max-w-5xl mx-auto rounded-3xl border border-slate-800 bg-slate-950 p-6 md:p-10 shadow-2xl">
-          {/* Top Controls Toolbar */}
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 pb-8 border-b border-slate-800">
-            {/* Metric Switcher */}
-            <div className="flex items-center gap-2 bg-slate-900 p-1.5 rounded-xl border border-slate-800">
-              <button
-                onClick={() => setMetric('revenue')}
-                className={`px-4 py-2 rounded-lg text-xs font-medium transition ${
-                  metric === 'revenue'
-                    ? 'bg-indigo-600 text-white shadow-md'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                Revenue
-              </button>
-              <button
-                onClick={() => setMetric('users')}
-                className={`px-4 py-2 rounded-lg text-xs font-medium transition ${
-                  metric === 'users'
-                    ? 'bg-indigo-600 text-white shadow-md'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                Active Users
-              </button>
-              <button
-                onClick={() => setMetric('conversion')}
-                className={`px-4 py-2 rounded-lg text-xs font-medium transition ${
-                  metric === 'conversion'
-                    ? 'bg-indigo-600 text-white shadow-md'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                Conversion
-              </button>
+        {/* Interactive Query Widget */}
+        <div className="max-w-4xl mx-auto bg-slate-950 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
+          
+          {/* Top Bar */}
+          <div className="px-6 py-4 bg-slate-900/80 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-2">
+              <Bot className="w-5 h-5 text-indigo-400" />
+              <span className="font-semibold text-white text-sm">CognitiveIQ Assistant</span>
             </div>
+            <div className="text-xs text-slate-400 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+              Connected to Snowflake DB (Live)
+            </div>
+          </div>
 
-            {/* Timeframe Switcher */}
-            <div className="flex items-center gap-2 bg-slate-900 p-1.5 rounded-xl border border-slate-800">
-              {(['q1', 'q2', 'q3', 'q4'] as const).map((q) => (
+          {/* Prompt Selection Buttons */}
+          <div className="p-6 border-b border-slate-800/60 bg-slate-900/20">
+            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">
+              Try asking one of these questions:
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {samplePrompts.map((prompt, index) => (
                 <button
-                  key={q}
-                  onClick={() => setTimeframe(q)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-mono uppercase transition ${
-                    timeframe === q
-                      ? 'bg-slate-800 text-white font-bold'
-                      : 'text-slate-400 hover:text-white'
-                  }`}
+                  key={index}
+                  onClick={() => handleSimulate(prompt)}
+                  className="text-xs px-3.5 py-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:border-indigo-500 hover:text-white transition flex items-center gap-2"
                 >
-                  {q}
+                  <Sparkles className="w-3 h-3 text-indigo-400" />
+                  {prompt}
                 </button>
               ))}
             </div>
           </div>
 
-          {/* Metric Header Card */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
-            <div className="bg-slate-900/80 p-6 rounded-2xl border border-slate-800">
-              <span className="text-xs text-slate-400 uppercase tracking-wider font-semibold">{current.title}</span>
-              <div className="text-3xl md:text-4xl font-extrabold text-white mt-2 mb-2">{current.value}</div>
-              <div className="inline-flex items-center gap-1.5 text-xs text-emerald-400 font-semibold bg-emerald-950/60 px-2.5 py-1 rounded-full border border-emerald-900/40">
-                <TrendingUp className="w-3.5 h-3.5" /> {current.change}
+          {/* Query Display & Output Area */}
+          <div className="p-6 sm:p-8 space-y-6">
+            
+            {/* User Bubble */}
+            <div className="flex items-start gap-3">
+              <div className="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-300 flex-shrink-0">
+                <User className="w-4 h-4" />
+              </div>
+              <div className="flex-1 bg-slate-900 border border-slate-800 rounded-xl p-4">
+                <p className="text-sm text-white font-medium">{activeResult.question}</p>
               </div>
             </div>
 
-            <div className="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
-              <div>
-                <span className="text-xs text-slate-400 uppercase tracking-wider font-semibold">AI Recommendation</span>
-                <p className="text-sm text-slate-200 mt-2">
-                  &quot;Increasing enterprise tier ad spend by 14% will capture estimated $1.2M in unclaimed Q4 pipeline.&quot;
-                </p>
+            {/* AI Response Area */}
+            <div className="flex items-start gap-3">
+              <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white flex-shrink-0">
+                <Bot className="w-4 h-4" />
               </div>
-              <div className="flex items-center gap-2 mt-4 text-xs text-indigo-400 font-medium">
-                <RefreshCw className="w-3.5 h-3.5 animate-spin" /> Model updated 4m ago
+              <div className="flex-1 bg-slate-900/80 border border-indigo-500/30 rounded-xl p-6 space-y-6">
+                
+                {loading ? (
+                  <div className="flex items-center gap-3 py-6 text-slate-400 text-sm">
+                    <RefreshCw className="w-5 h-5 animate-spin text-indigo-400" />
+                    <span>Analyzing vector database & generating AI insights...</span>
+                  </div>
+                ) : (
+                  <>
+                    {/* Generated SQL snippet */}
+                    <div>
+                      <div className="flex items-center justify-between text-xs text-slate-400 mb-1 font-mono">
+                        <span>Generated SQL Query</span>
+                        <span className="text-emerald-400">Executed in 0.12s</span>
+                      </div>
+                      <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 text-xs font-mono text-indigo-300 overflow-x-auto">
+                        {activeResult.sql}
+                      </div>
+                    </div>
+
+                    {/* AI Executive Summary */}
+                    <div className="p-4 rounded-xl bg-indigo-950/40 border border-indigo-500/20">
+                      <div className="flex items-center gap-2 text-indigo-300 font-semibold text-xs mb-1">
+                        <Sparkles className="w-4 h-4" />
+                        Executive Summary
+                      </div>
+                      <p className="text-sm text-slate-200">
+                        {activeResult.insight}
+                      </p>
+                    </div>
+
+                    {/* Visual Breakdown */}
+                    <div>
+                      <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">
+                        Dataset Visualization
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        {activeResult.chartData.map((cd, i) => (
+                          <div key={i} className="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                            <div className="text-xs text-slate-400 mb-1">{cd.label}</div>
+                            <div className="text-lg font-bold text-white mb-0.5">{cd.value}</div>
+                            <div className="text-xs text-indigo-400 font-semibold">{cd.pct} share</div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </>
+                )}
+
               </div>
             </div>
+
           </div>
 
-          {/* Interactive Chart Graph */}
-          <div className="bg-slate-900/40 p-6 rounded-2xl border border-slate-800/80">
-            <div className="flex justify-between items-center mb-6">
-              <span className="text-sm font-bold text-white">12-Month Historical & Forecast Stream</span>
-              <span className="text-xs text-slate-400 font-mono">Confidence Interval: 99.4%</span>
-            </div>
-            <div className="h-56 flex items-end justify-between gap-2 md:gap-4 px-2">
-              {current.bars.map((val, idx) => (
-                <div key={idx} className="flex-1 flex flex-col items-center gap-2 h-full justify-end">
-                  <div
-                    className={`w-full rounded-t-lg transition-all duration-500 hover:brightness-125 ${
-                      idx >= 8
-                        ? 'bg-gradient-to-t from-emerald-600 to-emerald-400'
-                        : 'bg-gradient-to-t from-indigo-600 to-violet-400'
-                    }`}
-                    style={{ height: `${(val / 150) * 100}%` }}
-                  />
-                  <span className="text-[10px] text-slate-500 font-mono">M{idx + 1}</span>
-                </div>
-              ))}
-            </div>
-            <div className="flex items-center justify-center gap-6 mt-6 text-xs text-slate-400">
-              <span className="flex items-center gap-2"><span className="w-3 h-3 rounded bg-indigo-600" /> Historical Actuals</span>
-              <span className="flex items-center gap-2"><span className="w-3 h-3 rounded bg-emerald-500" /> AI Autonomous Forecast</span>
-            </div>
-          </div>
         </div>
+
       </div>
-    </div>
-</section>
+    </section>
   );
-};
+}
