@@ -1,174 +1,160 @@
 import React, { useState } from 'react';
-import { MessageSquareCode, LineChart, Cpu, Lock, Zap, RefreshCw, ArrowRight, Check } from 'lucide-react';
+import { MessageSquareText, BarChart3, Workflow, Lock, ArrowRight, Zap, Check } from 'lucide-react';
+
+const featuresData = [
+  {
+    id: 'copilot',
+    title: 'Natural Language Copilot',
+    subtitle: 'Ask questions like you are talking to a senior data analyst',
+    description: 'Our fine-tuned LLM understands complex business jargon, metrics definitions, and custom schemas. No need to memorize table names or write brittle SQL joins.',
+    icon: MessageSquareText,
+    badge: 'Popular',
+    highlights: [
+      'Context-aware schema mapping across multiple DBs',
+      'Supports follow-up conversational refinements',
+      'Automatic typo & synonym correction for metric names'
+    ]
+  },
+  {
+    id: 'dashboards',
+    title: 'Autonomous Dashboards',
+    subtitle: 'Self-updating visual reports built in seconds',
+    description: 'NexusAI doesn&apos;t just answer one-off questions; it groups related insights into stunning, executive-ready dashboards that update in real-time as your data refreshes.',
+    icon: BarChart3,
+    badge: 'Real-Time',
+    highlights: [
+      'Drag-and-drop customization with AI layout assistant',
+      'Instant PDF, Slack, and email scheduled digests',
+      'Anomaly highlighting with automated root-cause alerts'
+    ]
+  },
+  {
+    id: 'workflows',
+    title: 'Automated AI Workflows',
+    subtitle: 'Trigger actions based on critical metric threshold breaches',
+    description: 'Connect your analytics directly to your business tools. Automatically alert sales when churn risk spikes or notify marketing when conversion velocity surges.',
+    icon: Workflow,
+    badge: 'Automation',
+    highlights: [
+      'Integrations with Slack, HubSpot, Salesforce, and Webhooks',
+      'Custom conditional triggers & threshold alerts',
+      'Zero-code workflow builder'
+    ]
+  },
+  {
+    id: 'security',
+    title: 'Enterprise Security & Governance',
+    subtitle: 'Bank-grade security with strict column-level permissions',
+    description: 'Keep your sensitive data secure. NexusAI operates with zero-retention models, role-based access control (RBAC), and automatic PII masking.',
+    icon: Lock,
+    badge: 'SOC2 Type II',
+    highlights: [
+      'Column & row-level security enforcement',
+      'On-premise deployment options for strict compliance',
+      'Complete audit trail of every query executed'
+    ]
+  }
+];
 
 export default function Features() {
-  const [activeTab, setActiveTab] = useState(0);
-
-  const featuresList = [
-    {
-      title: 'Natural Language BI',
-      tagline: 'Talk to your database like a senior data analyst',
-      description: 'Skip writing complex SQL joins and python scripts. Type questions like "What caused our churn spike last Tuesday?" and get instant visual answers.',
-      icon: MessageSquareCode,
-      metrics: '10x Faster Time-to-Insight',
-      highlights: [
-        'Zero SQL required for non-technical stakeholders',
-        'Context-aware memory across multi-turn conversations',
-        'Automatic chart and graph type recommendation'
-      ]
-    },
-    {
-      title: 'Autonomous Forecasting',
-      tagline: 'Predict churn, demand, and cash flow with 98.2% accuracy',
-      description: 'Our proprietary transformer models continuously scan your historical metrics to forecast future trends before they impact your bottom line.',
-      icon: LineChart,
-      metrics: '98.2% Predictive Accuracy',
-      highlights: [
-        'Automated Monte Carlo simulations',
-        'Real-time confidence intervals for all projections',
-        'Early warning alerts for metric anomalies'
-      ]
-    },
-    {
-      title: 'Enterprise Data Mesh',
-      tagline: 'Connect Snowflake, Postgres, BigQuery and REST APIs in seconds',
-      description: 'Unified connectors with automated schema mapping. Bring all your siloed data sources into a single blazing-fast vector semantic layer.',
-      icon: Cpu,
-      metrics: '50+ Native Integrations',
-      highlights: [
-        'Zero-ETL direct database querying',
-        'Auto-updating vector embeddings for unstructured data',
-        'Real-time streaming ingestion pipelines'
-      ]
-    },
-    {
-      title: 'Bank-Grade Security',
-      tagline: 'Your corporate data stays private, encrypted, and compliant',
-      description: 'We adhere to the strictest security standards including SOC 2 Type II, HIPAA, GDPR, and end-to-end AES-256 encryption at rest.',
-      icon: Lock,
-      metrics: 'SOC2 Type II & GDPR Ready',
-      highlights: [
-        'Role-based access control (RBAC) down to row level',
-        'On-premise deployment options for air-gapped networks',
-        'Zero data retention policy for AI model training'
-      ]
-    },
-  ];
+  const [activeFeature, setActiveFeature] = useState(featuresData[0]);
 
   return (
-    <section id="features" className="py-24 bg-slate-950 relative">
+    <section id="features" className="py-24 bg-slate-950 text-white relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 uppercase tracking-wider">
-            Next-Gen Capabilities
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mt-4 mb-4">
-            Engineered for Modern Data Teams
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 text-indigo-400 text-xs font-semibold border border-indigo-500/20 mb-4">
+            <Zap className="w-3.5 h-3.5" />
+            <span>Powerful Capabilities</span>
+          </div>
+          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">
+            Everything You Need to Scale Data-Driven Decisions
           </h2>
           <p className="text-slate-400 text-base sm:text-lg">
-            Everything you need to transform passive business metrics into active revenue growth.
+            Replace clunky BI tools and overworked analysts with an AI engine built for modern enterprise speed.
           </p>
         </div>
 
-        {/* Tab Selection */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-4xl mx-auto mb-12">
-          {featuresList.map((item, idx) => {
-            const Icon = item.icon;
-            const isActive = activeTab === idx;
-            return (
-              <button
-                key={idx}
-                onClick={() => setActiveTab(idx)}
-                className={`flex flex-col items-start p-4 rounded-xl border text-left transition-all ${
-                  isActive 
-                    ? 'bg-indigo-600/10 border-indigo-500/50 text-white shadow-lg shadow-indigo-500/10' 
-                    : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:bg-slate-900 hover:text-slate-200'
-                }`}
-              >
-                <div className={`p-2.5 rounded-lg mb-3 ${isActive ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-400'}`}>
-                  <Icon className="w-5 h-5" />
+        {/* Interactive Feature Tabs */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          {/* Tab Selection List */}
+          <div className="lg:col-span-5 space-y-4">
+            {featuresData.map((item) => {
+              const Icon = item.icon;
+              const isActive = activeFeature.id === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => setActiveFeature(item)}
+                  className={`w-full text-left p-6 rounded-2xl transition duration-300 flex items-start gap-4 border ${
+                    isActive
+                      ? 'bg-slate-900 border-indigo-500/50 shadow-xl shadow-indigo-600/10' 
+                      : 'bg-slate-900/40 border-slate-800 hover:bg-slate-900/80 hover:border-slate-700'
+                  }`}
+                >
+                  <div className={`p-3 rounded-xl shrink-0 ${isActive ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-400'}`}>
+                    <Icon className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-3 mb-1">
+                      <h3 className="text-lg font-bold text-white">{item.title}</h3>
+                      <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${isActive ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30' : 'bg-slate-800 text-slate-400'}`}>
+                        {item.badge}
+                      </span>
+                    </div>
+                    <p className="text-sm text-slate-400 line-clamp-2">{item.subtitle}</p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Feature Showcase Display Card */}
+          <div className="lg:col-span-7">
+            <div className="bg-slate-900/90 rounded-3xl border border-slate-800 p-8 shadow-2xl relative overflow-hidden">
+              {/* Background gradient glow */}
+              <div className="absolute -right-20 -top-20 w-64 h-64 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none" />
+              
+              <div className="flex items-center gap-3 mb-6">
+                <div className="p-3 rounded-2xl bg-indigo-600/20 text-indigo-400 border border-indigo-500/30">
+                  <activeFeature.icon className="w-8 h-8" />
                 </div>
-                <span className="font-semibold text-sm mb-1 text-white">{item.title}</span>
-                <span className="text-xs text-indigo-400 font-mono">{item.metrics}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Active Tab Detail Card */}
-        <div className="max-w-4xl mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-10 shadow-xl">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-            <div>
-              <div className="inline-block px-3 py-1 rounded bg-indigo-500/10 text-indigo-400 text-xs font-semibold mb-3">
-                {featuresList[activeTab].metrics}
+                <div>
+                  <span className="text-xs font-semibold text-indigo-400 uppercase tracking-wider">Feature Deep Dive</span>
+                  <h3 className="text-2xl font-bold text-white">{activeFeature.title}</h3>
+                </div>
               </div>
-              <h3 className="text-2xl sm:text-3xl font-bold text-white mb-3">
-                {featuresList[activeTab].title}
-              </h3>
-              <p className="text-indigo-300 text-sm font-medium mb-4">
-                {featuresList[activeTab].tagline}
-              </p>
-              <p className="text-slate-300 text-sm leading-relaxed mb-6">
-                {featuresList[activeTab].description}
+
+              <p className="text-slate-300 text-base leading-relaxed mb-8">
+                {activeFeature.description}
               </p>
 
-              <ul className="space-y-3 mb-6">
-                {featuresList[activeTab].highlights.map((h, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-sm text-slate-300">
-                    <div className="p-1 rounded-full bg-emerald-500/10 text-emerald-400 mt-0.5">
+              <div className="space-y-4 mb-8">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400">Key Capabilities:</h4>
+                {activeFeature.highlights.map((highlight, idx) => (
+                  <div key={idx} className="flex items-center gap-3 text-sm text-slate-200">
+                    <div className="w-5 h-5 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-500/20">
                       <Check className="w-3.5 h-3.5" />
                     </div>
-                    <span>{h}</span>
-                  </li>
+                    <span>{highlight}</span>
+                  </div>
                 ))}
-              </ul>
-
-              <a 
-                href="#pricing" 
-                className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-400 hover:text-indigo-300"
-              >
-                <span>Explore {featuresList[activeTab].title} in action</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-            </div>
-
-            {/* Feature Mock Graphic */}
-            <div className="bg-slate-950 border border-slate-800/80 rounded-xl p-6 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-600/10 blur-3xl rounded-full" />
-              
-              <div className="flex items-center justify-between mb-4 pb-4 border-b border-slate-800">
-                <span className="text-xs font-mono text-slate-400">Simulation Engine v3</span>
-                <span className="text-xs text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">Active Pipeline</span>
               </div>
 
-              <div className="space-y-4">
-                <div className="p-3 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 font-mono">
-                  &gt; cognitive-iq run model --target=arr_growth
-                </div>
-                <div className="p-4 rounded-lg bg-indigo-950/30 border border-indigo-800/40">
-                  <div className="text-xs text-indigo-300 font-semibold mb-1">AI Analysis Result:</div>
-                  <p className="text-xs text-slate-300 leading-relaxed">
-                    Identified positive correlation between onboarding completion speed and 12-month LTV (+42%). Recommendation: Streamline step 3 of user flow.
-                  </p>
-                </div>
-                <div className="grid grid-cols-2 gap-2">
-                  <div className="p-3 bg-slate-900 rounded border border-slate-800 text-center">
-                    <div className="text-lg font-bold text-white">99.4%</div>
-                    <div className="text-[10px] text-slate-400">Confidence Score</div>
-                  </div>
-                  <div className="p-3 bg-slate-900 rounded border border-slate-800 text-center">
-                    <div className="text-lg font-bold text-emerald-400">+$420K</div>
-                    <div className="text-[10px] text-slate-400">Est. Value Impact</div>
-                  </div>
-                </div>
+              <div className="pt-6 border-t border-slate-800 flex items-center justify-between">
+                <span className="text-xs text-slate-400 font-mono">Ready to integrate in 5 minutes</span>
+                <a
+                  href="#sandbox"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition"
+                >
+                  Test this live
+                  <ArrowRight className="w-4 h-4" />
+                </a>
               </div>
-
             </div>
           </div>
         </div>
-
       </div>
     </div>
 </section>
