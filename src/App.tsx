@@ -1,30 +1,34 @@
 import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import SocialProof from './components/SocialProof';
+import MetricsTicker from './components/MetricsTicker';
 import Features from './components/Features';
-import InteractiveDemo from './components/InteractiveDemo';
+import LiveDemo from './components/LiveDemo';
+import RoiCalculator from './components/RoiCalculator';
 import Testimonials from './components/Testimonials';
 import Pricing from './components/Pricing';
 import FAQ from './components/FAQ';
-import CTA from './components/CTA';
+import CtaBanner from './components/CtaBanner';
 import Footer from './components/Footer';
 
-export default function App() {
+export function App() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-indigo-500 selection:text-white">
       <Navbar />
       <main>
         <Hero />
-        <SocialProof />
+        <MetricsTicker />
         <Features />
-        <InteractiveDemo />
+        <LiveDemo />
+        <RoiCalculator />
         <Testimonials />
         <Pricing />
         <FAQ />
-        <CTA />
+        <CtaBanner />
       </main>
       <Footer />
     </div>
   );
 }
+
+export default App;
