@@ -1,160 +1,113 @@
-import React, { useState } from 'react';
-import { MessageSquareText, BarChart3, Workflow, Lock, ArrowRight, Zap, Check } from 'lucide-react';
-
-const featuresData = [
-  {
-    id: 'copilot',
-    title: 'Natural Language Copilot',
-    subtitle: 'Ask questions like you are talking to a senior data analyst',
-    description: 'Our fine-tuned LLM understands complex business jargon, metrics definitions, and custom schemas. No need to memorize table names or write brittle SQL joins.',
-    icon: MessageSquareText,
-    badge: 'Popular',
-    highlights: [
-      'Context-aware schema mapping across multiple DBs',
-      'Supports follow-up conversational refinements',
-      'Automatic typo & synonym correction for metric names'
-    ]
-  },
-  {
-    id: 'dashboards',
-    title: 'Autonomous Dashboards',
-    subtitle: 'Self-updating visual reports built in seconds',
-    description: 'NexusAI doesn&apos;t just answer one-off questions; it groups related insights into stunning, executive-ready dashboards that update in real-time as your data refreshes.',
-    icon: BarChart3,
-    badge: 'Real-Time',
-    highlights: [
-      'Drag-and-drop customization with AI layout assistant',
-      'Instant PDF, Slack, and email scheduled digests',
-      'Anomaly highlighting with automated root-cause alerts'
-    ]
-  },
-  {
-    id: 'workflows',
-    title: 'Automated AI Workflows',
-    subtitle: 'Trigger actions based on critical metric threshold breaches',
-    description: 'Connect your analytics directly to your business tools. Automatically alert sales when churn risk spikes or notify marketing when conversion velocity surges.',
-    icon: Workflow,
-    badge: 'Automation',
-    highlights: [
-      'Integrations with Slack, HubSpot, Salesforce, and Webhooks',
-      'Custom conditional triggers & threshold alerts',
-      'Zero-code workflow builder'
-    ]
-  },
-  {
-    id: 'security',
-    title: 'Enterprise Security & Governance',
-    subtitle: 'Bank-grade security with strict column-level permissions',
-    description: 'Keep your sensitive data secure. NexusAI operates with zero-retention models, role-based access control (RBAC), and automatic PII masking.',
-    icon: Lock,
-    badge: 'SOC2 Type II',
-    highlights: [
-      'Column & row-level security enforcement',
-      'On-premise deployment options for strict compliance',
-      'Complete audit trail of every query executed'
-    ]
-  }
-];
+import React from 'react';
+import { Brain, Zap, LineChart, ShieldCheck, Database, Sliders, ArrowUpRight } from 'lucide-react';
 
 export default function Features() {
-  const [activeFeature, setActiveFeature] = useState(featuresData[0]);
-
   return (
-    <section id="features" className="py-24 bg-slate-950 text-white relative">
+    <section id="features" className="py-24 bg-slate-950 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 text-indigo-400 text-xs font-semibold border border-indigo-500/20 mb-4">
-            <Zap className="w-3.5 h-3.5" />
-            <span>Powerful Capabilities</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">
-            Everything You Need to Scale Data-Driven Decisions
-          </h2>
-          <p className="text-slate-400 text-base sm:text-lg">
-            Replace clunky BI tools and overworked analysts with an AI engine built for modern enterprise speed.
+        <div className="text-center max-w-3xl mx-auto mb-20">
+          <h2 className="text-xs font-semibold uppercase tracking-widest text-indigo-400 mb-3">Advanced Capabilities</h2>
+          <p className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-6">
+            Everything you need to predict, optimize, & scale
+          </p>
+          <p className="text-slate-400 text-lg">
+            Built for modern engineering and data science teams who demand speed, accuracy, and enterprise-grade reliability.
           </p>
         </div>
 
-        {/* Interactive Feature Tabs */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Tab Selection List */}
-          <div className="lg:col-span-5 space-y-4">
-            {featuresData.map((item) => {
-              const Icon = item.icon;
-              const isActive = activeFeature.id === item.id;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => setActiveFeature(item)}
-                  className={`w-full text-left p-6 rounded-2xl transition duration-300 flex items-start gap-4 border ${
-                    isActive
-                      ? 'bg-slate-900 border-indigo-500/50 shadow-xl shadow-indigo-600/10' 
-                      : 'bg-slate-900/40 border-slate-800 hover:bg-slate-900/80 hover:border-slate-700'
-                  }`}
-                >
-                  <div className={`p-3 rounded-xl shrink-0 ${isActive ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-400'}`}>
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-3 mb-1">
-                      <h3 className="text-lg font-bold text-white">{item.title}</h3>
-                      <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${isActive ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30' : 'bg-slate-800 text-slate-400'}`}>
-                        {item.badge}
-                      </span>
-                    </div>
-                    <p className="text-sm text-slate-400 line-clamp-2">{item.subtitle}</p>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Feature Showcase Display Card */}
-          <div className="lg:col-span-7">
-            <div className="bg-slate-900/90 rounded-3xl border border-slate-800 p-8 shadow-2xl relative overflow-hidden">
-              {/* Background gradient glow */}
-              <div className="absolute -right-20 -top-20 w-64 h-64 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none" />
-              
-              <div className="flex items-center gap-3 mb-6">
-                <div className="p-3 rounded-2xl bg-indigo-600/20 text-indigo-400 border border-indigo-500/30">
-                  <activeFeature.icon className="w-8 h-8" />
+        {/* Bento Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          {/* Bento Card 1 - Large */}
+          <div className="md:col-span-2 bg-slate-900/80 p-8 rounded-2xl border border-slate-800 shadow-xl relative overflow-hidden group hover:border-indigo-500/50 transition">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="w-12 h-12 rounded-xl bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-6">
+              <Brain className="w-6 h-6" />
+            </div>
+            <h3 className="text-2xl font-bold text-white mb-3">Deep Predictive Intelligence</h3>
+            <p className="text-slate-300 max-w-xl mb-6">
+              Our neural net processes millions of historical customer interaction data points to forecast churn, conversion drops, and market opportunities weeks before they happen.
+            </p>
+            <div className="bg-slate-950 p-4 rounded-xl border border-slate-800/80 flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 rounded-lg bg-cyan-500/20 flex items-center justify-center text-cyan-400">
+                  <Zap className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-xs font-semibold text-indigo-400 uppercase tracking-wider">Feature Deep Dive</span>
-                  <h3 className="text-2xl font-bold text-white">{activeFeature.title}</h3>
+                  <div className="text-sm font-semibold text-white">Autonomous Insights Generated</div>
+                  <div className="text-xs text-slate-400">1,420 insights delivered this week</div>
                 </div>
               </div>
-
-              <p className="text-slate-300 text-base leading-relaxed mb-8">
-                {activeFeature.description}
-              </p>
-
-              <div className="space-y-4 mb-8">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400">Key Capabilities:</h4>
-                {activeFeature.highlights.map((highlight, idx) => (
-                  <div key={idx} className="flex items-center gap-3 text-sm text-slate-200">
-                    <div className="w-5 h-5 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-500/20">
-                      <Check className="w-3.5 h-3.5" />
-                    </div>
-                    <span>{highlight}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="pt-6 border-t border-slate-800 flex items-center justify-between">
-                <span className="text-xs text-slate-400 font-mono">Ready to integrate in 5 minutes</span>
-                <a
-                  href="#sandbox"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition"
-                >
-                  Test this live
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-              </div>
+              <span className="text-xs text-indigo-400 font-semibold flex items-center gap-1">
+                Explore <ArrowUpRight className="w-3.5 h-3.5" />
+              </span>
             </div>
           </div>
+
+          {/* Bento Card 2 */}
+          <div className="bg-slate-900/80 p-8 rounded-2xl border border-slate-800 shadow-xl relative overflow-hidden group hover:border-cyan-500/50 transition">
+            <div className="w-12 h-12 rounded-xl bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-6">
+              <LineChart className="w-6 h-6" />
+            </div>
+            <h3 className="text-xl font-bold text-white mb-3">Real-Time Streaming</h3>
+            <p className="text-slate-300 text-sm mb-6">
+              Stream telemetry from Kafka, Snowflake, or BigQuery with sub-millisecond latency and zero data loss.
+            </p>
+            <div className="flex items-center gap-2 text-xs font-mono text-cyan-400 bg-cyan-950/50 p-3 rounded-lg border border-cyan-800/40">
+              <span>⚡ Latency: 1.4ms</span>
+            </div>
+          </div>
+
+          {/* Bento Card 3 */}
+          <div className="bg-slate-900/80 p-8 rounded-2xl border border-slate-800 shadow-xl relative overflow-hidden group hover:border-indigo-500/50 transition">
+            <div className="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-6">
+              <ShieldCheck className="w-6 h-6" />
+            </div>
+            <h3 className="text-xl font-bold text-white mb-3">Enterprise Governance</h3>
+            <p className="text-slate-300 text-sm mb-6">
+              Role-based access control, end-to-end encryption at rest, and automated GDPR compliance auditing.
+            </p>
+            <span className="inline-flex items-center gap-1.5 text-xs text-emerald-400 font-semibold">
+              SOC2 & HIPAA Ready
+            </span>
+          </div>
+
+          {/* Bento Card 4 */}
+          <div className="bg-slate-900/80 p-8 rounded-2xl border border-slate-800 shadow-xl relative overflow-hidden group hover:border-indigo-500/50 transition">
+            <div className="w-12 h-12 rounded-xl bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-6">
+              <Database className="w-6 h-6" />
+            </div>
+            <h3 className="text-xl font-bold text-white mb-3">1-Click Connectors</h3>
+            <p className="text-slate-300 text-sm mb-6">
+              Instantly sync with PostgreSQL, MongoDB, HubSpot, Stripe, Salesforce, and 40+ other data sources.
+            </p>
+            <div className="flex items-center gap-2">
+              {['Postgres', 'Stripe', 'Snowflake'].map((src, i) => (
+                <span key={i} className="px-2.5 py-1 rounded bg-slate-950 text-slate-300 text-xs font-mono border border-slate-800">
+                  {src}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Bento Card 5 */}
+          <div className="bg-slate-900/80 p-8 rounded-2xl border border-slate-800 shadow-xl relative overflow-hidden group hover:border-cyan-500/50 transition">
+            <div className="w-12 h-12 rounded-xl bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-6">
+              <Sliders className="w-6 h-6" />
+            </div>
+            <h3 className="text-xl font-bold text-white mb-3">Custom ML Playbooks</h3>
+            <p className="text-slate-300 text-sm mb-6">
+              Build custom Python/SQL scoring logic or deploy pre-trained transformer pipelines with zero friction.
+            </p>
+            <span className="text-xs text-cyan-400 font-semibold">
+              Custom API & Webhooks enabled
+            </span>
+          </div>
+
         </div>
+
       </div>
     </div>
 </section>
